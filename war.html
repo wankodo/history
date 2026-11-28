@@ -323,7 +323,7 @@ footer .credit{margin:8px 0 0;font-size:13px;color:#fff}
   </section>
 </main>
 
-<script src="war-weeks.js?v=20261128t"></script>
+<script src="war-weeks.js?v=20261129a"></script>
 <script>
 "use strict";
 // ===== ビューア：戦争×国の編データは遅延読み込みする =====
@@ -447,7 +447,7 @@ let timer = null, syncTimer = null;
 // 号データの読み込みには版数クエリを付ける：データファイルを差し替えてもブラウザの
 // キャッシュに残った旧版が表示される事故（欄名の旧表記が実機で出た等）を防ぐため。
 // データ側を変更したら、この版数を上げること（2026-11-28）。
-const DATA_VER = "20261128t";
+const DATA_VER = "20261129a";
 function loadEdition(war, code){
   const key = war + "-" + code;
   if (EDITIONS[key]) return Promise.resolve(EDITIONS[key]);
@@ -502,10 +502,36 @@ function fmtDate(iso){
 // 紙面の日付は元号が主表記。西暦は「字幕」として括弧付き・小さめで添える（2026-11-28、andy 決定）。
 // 根拠：当時の日本の新聞は1946年12月31日まで元号のみ表記で、西暦の併記は1947年1月1日から。
 // 西暦は当時の体裁の再現ではなく、言語仕様の字幕と同じ考え方で、現代の読者向けの補助として従属的に表示する。
+// 元号・年号は表示側では固定せず、編データ（EDITION）側の宣言から引く（2026-11-29 修正、SPEC 参照）。
+// 優先順：ED.eras（改元セグメント表 {from:"YYYY-MM-DD", name} の昇順配列。期間の途中で元号が
+// 切り替わる編用）→ ED.eraYears（西暦年→元号表記の対応表）→ ED.eraName/eraBase（単一元号が
+// 全期間を覆う編用）。どれも無い編では元号を名乗らず西暦表記に落とす。既定の元号は持たない
+// （既定値「昭和」で前近代編まで昭和表示になる不具合があったため）。
+function eraAt(y, m){
+  if (!ED) return null;
+  if (ED.eras){
+    const key = y*100 + (m || 1);
+    let hit = null;
+    for (const s of ED.eras){
+      const p = s.from.split("-").map(Number);
+      if (key >= p[0]*100 + (p[1] || 1)) hit = { name: s.name, n: y - p[0] + 1 }; else break;
+    }
+    return hit;
+  }
+  if (ED.eraYears && ED.eraYears[y]) return { text: ED.eraYears[y] };
+  if (ED.eraName && ED.eraBase != null) return { name: ED.eraName, n: y - ED.eraBase };
+  return null;
+}
+function eraYearText(y, m){ // 「文永11年」形式。元号が引けない年は null
+  const e = eraAt(y, m);
+  if (!e) return null;
+  return e.text || (e.name + e.n + "年");
+}
 function warekiFull(iso){
   const d = new Date(iso+"T00:00:00");
-  const name = (ED && ED.eraName) || "昭和", base = (ED && ED.eraBase != null) ? ED.eraBase : 1925;
-  return name+(d.getFullYear()-base)+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日";
+  const ey = eraYearText(d.getFullYear(), d.getMonth()+1);
+  if (ey) return ey+(d.getMonth()+1)+"月"+d.getDate()+"日";
+  return fmtDate(iso);
 }
 function adYearSub(y1, y2){ // 西暦の字幕（括弧付き）。年が同じなら1つだけ
   return `<span class="dateSub">（${y1===y2 ? y1 : y1+"〜"+y2}）</span>`;
@@ -522,8 +548,7 @@ function weekRangeEraSub(week){ // 週範囲＋西暦字幕（年をまたぐ週
   return weekRangeEra(week) + adYearSub(d1.getFullYear(), d2.getFullYear());
 }
 function periodLabelEra(p){
-  const name = (ED && ED.eraName) || "昭和", base = (ED && ED.eraBase != null) ? ED.eraBase : 1925;
-  const conv = s => { const [y,m] = s.split("-").map(Number); return name+(y-base)+"年"+m+"月"; };
+  const conv = s => { const [y,m] = s.split("-").map(Number); const ey = eraYearText(y, m); return ey ? ey+m+"月" : y+"年"+m+"月"; };
   return conv(p.from)+"〜"+conv(p.to);
 }
 function periodLabelEraSub(p){ // ダイジェスト対象期間＋西暦字幕
@@ -692,8 +717,9 @@ function periodLabelRumiSub(p){
 // 戻り値は発行情報行へそのまま入る HTML（現地語部分は必要に応じて esc 済み）。
 function warekiMonth(iso){
   const d = new Date(iso+"T00:00:00");
-  const name = (ED && ED.eraName) || "昭和", base = (ED && ED.eraBase != null) ? ED.eraBase : 1925;
-  return name+(d.getFullYear()-base)+"年"+(d.getMonth()+1)+"月";
+  const ey = eraYearText(d.getFullYear(), d.getMonth()+1);
+  if (ey) return ey+(d.getMonth()+1)+"月";
+  return d.getFullYear()+"年"+(d.getMonth()+1)+"月";
 }
 function localMonthLabel(iso, lang){
   const d = new Date(iso+"T00:00:00");
@@ -720,11 +746,12 @@ function periodStartLabel(week){
     if (ds==="rumi"){ const p = rumiParts(iso); return esc(MONTHS_RUMI[p.m-1]+" "+p.ry) + adYearSub(p.gy, p.gy); }
     return esc(localMonthLabel(iso, ED.lang));
   }
-  // 年単位（中世）：発行情報行は年だけを出す。年号の対応は本文中に記す（SPEC の読み替え）
+  // 年単位（中世）：発行情報行は年だけを出す。年号の対応は本文中に記す（SPEC の読み替え）。
+  // 元号が期間内に切り替わる編は ED.eras／ED.eraYears（データ側の宣言）で元号も出す
   if (ds==="era"){
-    if (ED.eraYears && ED.eraYears[y]) return esc(ED.eraYears[y]) + adYearSub(y, y);
-    const name = (ED && ED.eraName) || "昭和", base = (ED && ED.eraBase != null) ? ED.eraBase : 1925;
-    return name+(y-base)+"年" + adYearSub(y, y);
+    const ey = eraYearText(y, d.getMonth()+1);
+    if (ey) return esc(ey) + adYearSub(y, y);
+    return esc(y+"年");
   }
   if (ds==="julian"){ const j = julianShifted(iso); return esc(j.getFullYear()+" г."); }
   return esc(y+"年");

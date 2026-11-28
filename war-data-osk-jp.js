@@ -20,6 +20,12 @@ WAR_EDITIONS["osk-jp"] = {
     extraLabel: "号外（EXTRA）",
     layout: "vertical",
     warPeriod: "1614年10月〜1615年5月",
+    // 元号は改元セグメント表でデータ側が持つ（ビューアは eraAt() で引く。SPEC 参照）。
+    // 月単位の編なので改元月まで入れる（元和は慶長20年7月、寛永は元和10年2月）。
+    eras: [
+      { from: "1596-01-01", name: "慶長" }, { from: "1615-07-01", name: "元和" },
+      { from: "1624-02-01", name: "寛永" }
+    ],
     granularity: "month"
   },
   ISSUES: [

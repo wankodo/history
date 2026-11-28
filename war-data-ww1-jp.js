@@ -18,7 +18,11 @@ WAR_EDITIONS["ww1-jp"] = {
     layout: "vertical",
     warPeriod: "1914年8月〜1918年11月",
     dateStyle: "era",
-    eraName: "大正", eraBase: 1911
+    // 元号は改元セグメント表でデータ側が持つ（ビューアは eraAt() で引く。SPEC 参照）。
+    // プロローグが明治期（1902年〜）に及ぶため大正だけでは表せない。大正は1912年7月改元。
+    eras: [
+      { from: "1868-01-01", name: "明治" }, { from: "1912-07-01", name: "大正" }
+    ]
   },
   ISSUES: [
 {

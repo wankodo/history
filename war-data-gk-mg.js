@@ -18,7 +18,20 @@ WAR_EDITIONS["gk-mg"] = {
     extraLabel: "別報（号外）",
     layout: "vertical",
     warPeriod: "1274年〜1281年",
-    era: "cn-era", eraName: "至元", eraBase: 1263,
+    // 紀年は元の年号。dateStyle:"era" でビューアの元号表示に載せ、元号そのものは
+    // 改元セグメント表でデータ側が持つ（ビューアは eraAt() で引く。SPEC 参照）。
+    // 年単位の編のため、改元はその年の元号として新元号で数える（from は改元年の1月1日）。
+    // 1335年の至元は後至元（元の復活元号）で、1264年の至元とは別セグメント。
+    dateStyle: "era",
+    eras: [
+      { from: "1264-01-01", name: "至元" }, { from: "1295-01-01", name: "元貞" },
+      { from: "1297-01-01", name: "大徳" }, { from: "1308-01-01", name: "至大" },
+      { from: "1312-01-01", name: "皇慶" }, { from: "1314-01-01", name: "延祐" },
+      { from: "1321-01-01", name: "至治" }, { from: "1324-01-01", name: "泰定" },
+      { from: "1328-01-01", name: "天暦" }, { from: "1330-01-01", name: "至順" },
+      { from: "1333-01-01", name: "元統" }, { from: "1335-01-01", name: "至元" },
+      { from: "1341-01-01", name: "至正" }
+    ],
     unit: "記",
     granularity: "year"
   },

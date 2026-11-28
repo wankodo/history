@@ -14,7 +14,9 @@ const EDITION = {
   paperName: "戦時日報", // 架空の紙名（2026-11-28、andy 決定で確定）
   sectionLabels: { war: "戦況（War situation）", economy: "経済（Economy）", food: "食料・生活（Food & Home Front）", tech: "技術（Technology）" },
   extraLabel: "号外",
-  warPeriod: "1937年7月〜1945年9月"
+  warPeriod: "1937年7月〜1945年9月",
+  // 元号はデータ側で宣言する（ビューアに既定の元号は持たせない。2026-11-29、SPEC 参照）
+  eraName: "昭和", eraBase: 1925
 };
 
 const ISSUES = [

@@ -19,7 +19,11 @@ WAR_EDITIONS["rj-jp"] = {
     layout: "vertical",
     warPeriod: "1904年2月〜1905年9月",
     dateStyle: "era",
-    eraName: "明治", eraBase: 1867,
+    // 元号は改元セグメント表でデータ側が持つ（ビューアは eraAt() で引く。SPEC 参照）。
+    // エピローグが1914年まで及ぶため明治だけでは表せない。大正は1912年7月改元。
+    eras: [
+      { from: "1868-01-01", name: "明治" }, { from: "1912-07-01", name: "大正" }
+    ],
     granularity: "month"
   },
   ISSUES: [

@@ -20,7 +20,11 @@ WAR_EDITIONS["sj-cn"] = {
     layout: "vertical",
     warPeriod: "1894年7月〜1895年4月",
     dateStyle: "era",
-    eraName: "光緒", eraBase: 1874,
+    // 年号は改元セグメント表でデータ側が持つ（ビューアは eraAt() で引く。SPEC 参照）。
+    // プロローグが同治期（1871年〜）に及ぶため光緒だけでは表せない。光緒は1875年から。
+    eras: [
+      { from: "1862-01-01", name: "同治" }, { from: "1875-01-01", name: "光緒" }
+    ],
     granularity: "month"
   },
   ISSUES: [
