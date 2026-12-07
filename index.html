@@ -78,6 +78,7 @@ header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
 .badge-uranai{background:#6d28d9;color:#fff}
 .badge-ins{background:#0f766e;color:#fff}
 .badge-hist{background:#92400e;color:#fff}
+.badge-root{background:#4b5563;color:#fff}
 /* 種別バッジ：ツール本体＝紺のベタ塗りで主役、楽しみ方（ガイド）＝淡い緑の控えめな札 */
 .badge-kind-tool{background:var(--navy);color:#fff}
 .badge-kind-guide{background:#edf4ee;color:var(--green);border:1px solid #9dbfa8;font-weight:600}
@@ -242,6 +243,7 @@ var MOB = "https://wankodo.github.io/mobility-simulator/";
 var MONEY = "https://wankodo.github.io/money-tools/";
 var URN = "https://wankodo.github.io/uranai/";
 var INS = "https://wankodo.github.io/insurance/";
+var ROOT = "https://wankodo.github.io/";
 var TOOLS = [
   { site: "ins", name: "医療保険比較", cat: "医療保険", url: INS + "medical.html",
     desc: "年齢・性別で医療保険・がん保険19商品の月額保険料を比較します。",
@@ -383,7 +385,7 @@ var TOOLS = [
     desc: "年代を選ぶと、その時代に世界中で国を治めていた皇帝・王・大統領・首相などを、世界地図の上に顔写真つきで表示します。当時の国境の色分けつき。",
     keywords: "王 皇帝 天皇 歴史 世界史 歴代 国王 女王 ファラオ スルタン シャー 大統領 首相 総書記 統治者 地図 年表 王朝 君主" },
   { site: "hist", name: "クリエイター名鑑", cat: "クリエイター", url: "creators.html",
-    desc: "美術・詩歌・小説・音楽・映画・写真の6分野を横断するクリエイター30,198人と音楽グループ2,808件の統合名鑑です。分野フィルター（複数選択可）と分野内の細分、名前・出生地の検索、年代スライダー、出生地の地図で絞り込めます。",
+    desc: "美術・詩歌・小説・音楽・映画・写真の6分野を横断するクリエイター30,199人と音楽グループ2,808件の統合名鑑です。分野フィルター（複数選択可）と分野内の細分、名前・出生地の検索、年代スライダー、出生地の地図で絞り込めます。",
     keywords: "クリエイター 名鑑 画家 詩人 歌人 俳人 小説家 作家 音楽家 作曲家 歌手 映画監督 アニメ監督 写真家 人物 名簿 歴史" },
   { site: "hist", name: "宗教家名簿", cat: "宗教家", url: "religion.html",
     desc: "世界の宗教家4,935人の名簿です。宗教・宗派・階位や布教の足跡、生没年などを表示します。出生地の地図つき。",
@@ -405,7 +407,10 @@ var TOOLS = [
     keywords: "クリエイター名鑑 楽しみ方 解説 ガイド 画家 詩人 小説家 音楽家 映画監督 写真家" },
   { site: "hist", name: "戦争史の楽しみ方", cat: "解説記事", url: "guide-war.html",
     desc: "戦争史の解説記事です。再生でめくれる紙面、読み比べの三層構造、発端リンクの使い方と、各国の公式資料を最優先する史実の扱いを案内します。",
-    keywords: "戦争史 楽しみ方 解説 ガイド 新聞 第二次世界大戦 戦時日報" }
+    keywords: "戦争史 楽しみ方 解説 ガイド 新聞 第二次世界大戦 戦時日報" },
+  { site: "root", name: "タイムコード変換・ズレ計算", cat: "映像制作", url: ROOT + "timecode.html",
+    desc: "Final Cut Proのタイムコードを、YouTubeの実時間に正確に換算します。ドロップフレーム／ノンドロップフレームのズレもフレーム単位で分かります。",
+    keywords: "タイムコード 変換 ズレ 映像制作 23.976 29.97 59.94 ドロップフレーム ノンドロップフレーム Final Cut Pro FCP ファイナルカット YouTube チャプター フレームレート 動画編集" },
 ];
 
 var cardsEl = document.getElementById("cards");
@@ -420,6 +425,7 @@ function badgeHtml(site){
   if (site === "uranai") return '<span class="badge badge-uranai">占い</span>';
   if (site === "ins") return '<span class="badge badge-ins">保険</span>';
   if (site === "hist") return '<span class="badge badge-hist">歴史</span>';
+  if (site === "root") return '<span class="badge badge-root">映像</span>';
   return '<span class="badge badge-money">お金</span>';
 }
 
