@@ -76,7 +76,6 @@ html[data-theme="dark"] .tt-switch{border-color:var(--ink)}
 .searchbox input:focus{border-bottom-color:var(--accent)}
 .searchbox select{font:inherit;font-size:14px;letter-spacing:.08em;color:var(--ink-soft);background:transparent;border:none;border-bottom:1px solid var(--ink-faint);padding:6px 2px 7px;outline:none;border-radius:0;cursor:pointer}
 .searchbox select:focus{border-bottom-color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;margin-top:30px}
 .chip{font:inherit;font-size:12px;letter-spacing:.14em;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--ink-soft);cursor:pointer}
 .chip:hover{color:var(--accent);border-color:var(--accent)}
 .info{text-align:center;font-size:11.5px;letter-spacing:.3em;color:var(--ink-faint);padding:26px 0 4px}
@@ -205,7 +204,6 @@ document.documentElement.setAttribute("data-theme","dark");
 <div class="ctl"><label for="pref">都道府県・海外</label><select id="pref" aria-label="都道府県で絞る"><option value="">すべての地域</option></select></div>
 <div class="ctl"><label for="system">系統</label><select id="system" aria-label="系統で絞る"><option value="">すべての系統</option></select></div>
 </div>
-<div class="chips" id="popular"></div>
 <div id="kamiResults"></div>
 <div id="map" aria-label="神社の世界地図"></div>
 <p class="map-note">世界地図（国内・海外の収録神社。絞り込みに連動します）</p>
@@ -385,8 +383,6 @@ function matchPrepared(hay,prepared){return prepared.every(t=>t.keys.some(k=>hay
 const prefSel=document.getElementById("pref"), sysSel=document.getElementById("system");
 [...new Set(ALL_SHRINES.map(s=>s.pref).filter(Boolean))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;prefSel.appendChild(o);});
 [...new Set(ALL_SHRINES.flatMap(s=>s.system||[]))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;sysSel.appendChild(o);});
-const POP=["天照大御神","須佐之男","大国主","菅原道真","応神天皇","伊邪那岐","市杵島比売命","木花之佐久夜毘売"];
-document.getElementById("popular").innerHTML=POP.map(k=>'<button class="chip" data-kami="'+esc(k)+'">'+esc(k)+'</button>').join("");
 function shrinesOf(kami){
 const canon=ALIAS[kami]||kami;
 return ALL_SHRINES.filter(s=>(s.kamiCanon||[]).some(k=>k===kami||(ALIAS[k]||k)===canon));}
