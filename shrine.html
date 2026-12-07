@@ -11,69 +11,181 @@
 <meta property="og:image" content="https://wankodo.github.io/history/ogp-top.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--navy:#12283f;--navy2:#0b1a2c;--amber:#f2a007;--bg:#f4f2ec;--card:#fff;--ink:#1d2733;--mut:#68707c;--line:#ddd6c8;--red:#b03a2e;--soft:#fdf6e0}
-*{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
-.sitebar{background:var(--navy2);border-bottom:2px solid var(--amber)}
-.sb-in{max-width:980px;margin:0 auto;padding:7px 12px;display:flex;justify-content:space-between;gap:10px}
-.sitebar a{color:#fff;text-decoration:none;font-size:13px}.sb-name{font-weight:700}
-header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--amber)}
-header .wrap{max-width:980px;margin:0 auto}h1{margin:0;font-size:24px;letter-spacing:.04em}
-header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
-.wrap{max-width:980px;margin:0 auto;padding:0 12px}
-.searchbox{margin:18px 0 8px;display:flex;gap:8px;flex-wrap:wrap}
-.searchbox input{flex:1;min-width:220px;padding:14px 16px;font-size:17px;border:2px solid var(--navy);border-radius:12px;background:#fff}
-.searchbox select{padding:12px;border:2px solid var(--navy);border-radius:12px;background:#fff;font-size:15px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
-.chip:hover{border-color:var(--amber);background:var(--soft)}
-.info{font-size:13px;color:var(--mut);margin:6px 2px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin:12px 0 24px}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px}
-.card h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
-.card h3{margin:14px 0 6px;font-size:14px;color:var(--navy);border-bottom:1px solid var(--line);padding-bottom:3px}
-.loc{font-size:12.5px;color:var(--mut)}
-.kami{display:inline-block;margin:3px 4px 3px 0;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid #e8d9a8;font-size:13px;cursor:pointer}
-.kami:hover{border-color:var(--amber)}
-.shrine-link{display:block;padding:7px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
-.shrine-link:hover{background:var(--soft)}
-.modes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.modes button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:7px 13px;font-size:14px;cursor:pointer}
-.modes button[aria-pressed="true"]{background:var(--navy);color:#fff;font-weight:700}
-.kv{display:grid;grid-template-columns:86px 1fr;gap:4px 10px;font-size:14px;margin:8px 0}
-.kv dt{color:var(--mut);font-weight:700}.kv dd{margin:0}
-.rel{cursor:pointer;color:var(--red);text-decoration:underline}
-.src{font-size:12px;color:var(--mut)}.src a{color:var(--mut)}
-.empty{color:var(--mut);font-size:14px;padding:10px 2px}
-footer{margin:26px 0 0;background:var(--navy2);color:#cfd9e4}
-footer .wrap{padding:18px 12px}.note{font-size:12.5px;color:#9fb0c1}.credit{margin:8px 0 0;font-size:13px;color:#fff}
-.pp-footer{text-align:center;margin:1rem 0 0}.pp-link{background:none;border:0;padding:10px 14px;min-height:44px;color:inherit;opacity:.75;font-size:13px;text-decoration:underline;cursor:pointer}
+/* ============================================================
+神社・祭神データベース専用デザイン
+方針：クリエイター名鑑と同じ展示室。紙に近い壁、墨色の細い文字、
+広い余白、明朝の見出し、アクセントは朱1色だけ。
+============================================================ */
+:root{
+--paper:#faf9f6;
+--ink:#1c1b18;
+--ink-soft:#55534c;
+--ink-faint:#98958a;
+--line:#e3e0d8;
+--accent:#a03c31;
+--serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","MS PMincho",serif;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;
+}
+html[data-theme="dark"]{
+--paper:#0b0a09;
+--ink:#e8e6e1;
+--ink-soft:#b2b0a9;
+--ink-faint:#757267;
+--line:#26241f;
+--accent:#cd6a5e;
+}
+*,*::before,*::after{transition:background-color .4s ease,border-color .4s ease,color .4s ease,box-shadow .4s ease,opacity .3s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ---------- サイトバー ---------- */
+.sitebar{border-bottom:1px solid var(--line)}
+.sb-in{max-width:1180px;margin:0 auto;padding:9px 32px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sitebar a{color:var(--ink-soft);text-decoration:none;font-size:11.5px;letter-spacing:.26em}
+.sitebar a:hover{color:var(--accent)}
+
+/* ---------- ヘッダー ---------- */
+header{position:relative;max-width:1180px;margin:0 auto;padding:64px 32px 0;text-align:center}
+header .kicker{font-size:11px;letter-spacing:.5em;text-indent:.5em;color:var(--ink-faint);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.6vw,42px);letter-spacing:.18em;text-indent:.18em;margin:18px 0 12px;line-height:1.5}
+header p{max-width:680px;margin:0 auto;font-size:12.5px;color:var(--ink-soft);letter-spacing:.1em;line-height:2.1}
+header p a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+header p a:hover{border-bottom-color:var(--accent)}
+header .rule{width:1px;height:44px;background:var(--ink);margin:34px auto 0;opacity:.55}
+/* 明度反転トグル（クリエイター名鑑と同じ） */
+.theme-toggle{position:absolute;top:22px;right:32px;display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;font:inherit;color:var(--ink-soft);padding:4px 0}
+.theme-toggle:hover{color:var(--accent)}
+.tt-label{font-size:11px;letter-spacing:.26em}
+.tt-switch{width:34px;height:18px;flex:0 0 auto;border:1px solid var(--ink-soft);border-radius:999px;position:relative}
+.tt-knob{position:absolute;top:50%;left:2px;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--ink-soft);transition:left .35s ease,background-color .4s ease}
+html[data-theme="dark"] .tt-knob{left:18px;background:var(--ink)}
+html[data-theme="dark"] .tt-switch{border-color:var(--ink)}
+
+/* ---------- 操作部（検索・都道府県） ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.searchbox{margin:42px auto 0;display:flex;gap:28px 48px;flex-wrap:wrap;align-items:flex-end;justify-content:center}
+.ctl label{display:block;font-size:10.5px;letter-spacing:.32em;color:var(--ink-faint);margin-bottom:6px}
+.searchbox input{font-family:var(--serif);font-size:17px;font-weight:400;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--ink);padding:4px 2px 6px;width:min(400px,80vw);outline:none;border-radius:0}
+.searchbox input::placeholder{color:var(--ink-faint);font-size:13.5px;letter-spacing:.06em}
+.searchbox input:focus{border-bottom-color:var(--accent)}
+.searchbox select{font:inherit;font-size:14px;letter-spacing:.08em;color:var(--ink-soft);background:transparent;border:none;border-bottom:1px solid var(--ink-faint);padding:6px 2px 7px;outline:none;border-radius:0;cursor:pointer}
+.searchbox select:focus{border-bottom-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;margin-top:30px}
+.chip{font:inherit;font-size:12px;letter-spacing:.14em;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--ink-soft);cursor:pointer}
+.chip:hover{color:var(--accent);border-color:var(--accent)}
+.info{text-align:center;font-size:11.5px;letter-spacing:.3em;color:var(--ink-faint);padding:26px 0 4px}
+
+/* ---------- 一覧とプロフィール ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;align-items:start;margin:14px 0 30px}
+.sec-head{text-align:center;font-size:11px;font-weight:400;letter-spacing:.4em;text-indent:.4em;color:var(--ink-faint);margin:22px 0 30px}
+.sec-head::after{content:"";display:block;width:1px;height:26px;background:var(--ink);opacity:.4;margin:14px auto 0}
+.card{position:relative;border:1px solid var(--line);padding:34px 32px 28px;margin:0 0 34px;background:transparent}
+.card::after{content:"";position:absolute;inset:9px;border:1px solid var(--line);opacity:.65;pointer-events:none}
+.card h2{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.14em;line-height:1.7;text-align:center}
+.card h3{font-size:11px;font-weight:400;letter-spacing:.34em;color:var(--ink-faint);text-align:center;margin:36px 0 14px}
+.loc{font-size:11.5px;color:var(--ink-faint);letter-spacing:.18em}
+#shrines .loc{display:block;text-align:center;margin:5px 0 18px}
+#shrines .card>div:nth-of-type(2){text-align:center}
+.kami{display:inline-block;margin:3px 4px;padding:3px 13px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;letter-spacing:.1em;color:var(--ink-soft);cursor:pointer}
+.kami:hover{color:var(--accent);border-color:var(--accent)}
+.src{font-size:11px;color:var(--ink-faint);letter-spacing:.06em;line-height:1.9;margin-top:16px;text-align:center}
+.src a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line)}
+.src a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.empty{color:var(--ink-faint);font-size:13px;letter-spacing:.16em;text-align:center;padding:44px 24px;line-height:2.1}
+
+/* 神様プロフィール（名鑑の詳細パネル風） */
+#profile .card{padding:44px 38px 36px}
+#profile .card h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:.2em;text-indent:.1em}
+#profile .card h2 .loc{display:block;font-size:11px;letter-spacing:.34em;margin-top:8px}
+#profile .card>div.loc{text-align:center;color:var(--accent);font-size:12px;letter-spacing:.26em;margin-top:12px}
+.kv{max-width:560px;margin:32px auto 0}
+.kv dt,.kv dd{border-bottom:1px solid var(--line);padding:12px 2px;font-size:14px}
+.kv{display:grid;grid-template-columns:118px 1fr;column-gap:22px}
+.kv dt{font-size:11px;letter-spacing:.22em;color:var(--ink-faint);padding-top:16px}
+.kv dd{letter-spacing:.04em;line-height:1.9}
+.rel{cursor:pointer;border-bottom:1px solid var(--ink-faint);padding-bottom:1px}
+.rel:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.shrine-link{display:block;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.06em;cursor:pointer}
+.shrine-link:first-of-type{border-top:1px solid var(--line)}
+.shrine-link:hover{color:var(--accent)}
+.shrine-link .loc{margin-left:10px;letter-spacing:.1em}
+.modes{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;margin:4px 0 18px}
+.modes button{font:inherit;font-size:12px;letter-spacing:.16em;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--ink-soft);cursor:pointer}
+.modes button:hover{color:var(--accent);border-color:var(--accent)}
+.modes button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+#profile ul{max-width:560px;margin:0 auto !important;padding-left:22px !important;font-size:14px !important;line-height:2.05;letter-spacing:.04em;color:var(--ink-soft)}
+
+/* ---------- このデータベースについて ---------- */
+.about{max-width:760px;margin:56px auto 0;padding:0 8px 10px;border:none}
+.about::after{display:none}
+.about h2{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.18em;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.about p{font-size:14px;line-height:2.1;color:var(--ink-soft);letter-spacing:.04em;text-align:left}
+
+/* ---------- フッター ---------- */
+footer{border-top:1px solid var(--line);padding:44px 24px 54px;text-align:center;margin-top:70px}
+footer .wrap{padding:0}
+footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-height:2.1}
+.pp-footer{text-align:center;margin:1rem 0 0}
+.pp-link{background:none;border:0;padding:10px 14px;min-height:44px;color:inherit;opacity:.75;font-size:13px;text-decoration:underline;cursor:pointer}
 .pp-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,18,30,.55)}
-.pp-overlay.open{display:flex}.pp-dialog{width:100%;max-width:640px;max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:14px;color:#1c2b3a}
-.pp-scroll{overflow-y:auto;padding:22px 22px 8px}.pp-actions{border-top:1px solid #d7dee6;padding:12px 22px 14px}
-.pp-close-btn{width:100%;min-height:48px;border:0;border-radius:9px;background:#16324f;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-.privacy-policy h2{font-size:16px;margin:0 0 6px}.privacy-policy p{font-size:13px;color:#42566b;line-height:1.8}
+.pp-overlay.open{display:flex}
+.pp-dialog{width:100%;max-width:640px;max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.pp-scroll{overflow-y:auto;padding:22px 22px 8px}
+.pp-actions{border-top:1px solid var(--line);padding:12px 22px 14px}
+.pp-close-btn{width:100%;min-height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:14px;letter-spacing:.2em;cursor:pointer}
+.pp-close-btn:hover{color:var(--accent);border-color:var(--accent)}
+.privacy-policy h2{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.14em;margin:0 0 10px}
+.privacy-policy p{font-size:13px;color:var(--ink-soft);line-height:1.9;text-align:left}
+
+@media(max-width:860px){
+.cols{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:640px){
+.sb-in{padding:9px 20px}
+header{padding:52px 20px 0}
+.theme-toggle{top:14px;right:20px}
+.wrap{padding:0 20px}
+.searchbox{margin-top:34px;gap:22px}
+.card{padding:28px 22px 24px;margin-bottom:26px}
+#profile .card{padding:34px 24px 28px}
+.kv{grid-template-columns:96px 1fr;column-gap:14px}
+footer{padding:38px 20px 48px}
+}
 </style>
+<script>
+/* 明度反転の保存値を、描画前に反映する（ちらつき防止） */
+try{
+if(localStorage.getItem("shrine-theme") === "dark"){
+document.documentElement.setAttribute("data-theme","dark");
+}
+}catch(e){}
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QQ4435VBMK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QQ4435VBMK');</script>
 </head><body>
 <div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">歴史系ツール集</a><a href="https://wankodo.github.io/">よろず道具箱</a></div></div>
-<header><div class="wrap"><h1>神社・祭神データベース</h1>
-<p>どの神社にどの神様が祀られているか。神様名でも神社名でも検索できます。系譜は<a href="genealogy.html" style="color:var(--amber)">家系図</a>とも連動しています。</p></div></header>
+<header>
+<button type="button" class="theme-toggle" id="themeToggle" aria-label="明度を反転する"><span class="tt-label">反転</span><span class="tt-switch"><span class="tt-knob"></span></span></button>
+<p class="kicker">Shrine &amp; Kami</p>
+<h1>神社・祭神データベース</h1>
+<p>どの神社にどの神様が祀られているか。神様名でも神社名でも検索できます。系譜は<a href="genealogy.html">家系図</a>とも連動しています。</p>
+<div class="rule" aria-hidden="true"></div>
+</header>
 <main class="wrap">
 <div class="searchbox">
-<input id="q" type="search" placeholder="神様名・神社名・地名で検索（例：スサノオ、出雲、京都）" aria-label="検索">
-<select id="pref" aria-label="都道府県で絞る"><option value="">すべての都道府県</option></select>
+<div class="ctl"><label for="q">検索</label><input id="q" type="search" placeholder="神様名・神社名・地名（例：スサノオ、出雲、京都）" aria-label="検索"></div>
+<div class="ctl"><label for="pref">都道府県</label><select id="pref" aria-label="都道府県で絞る"><option value="">すべての都道府県</option></select></div>
 </div>
 <div class="chips" id="popular"></div>
 <p class="info" id="info"></p>
 <div class="cols">
-<section><h2 style="font-size:16px;color:var(--navy)">神社</h2><div id="shrines"></div></section>
-<section><h2 style="font-size:16px;color:var(--navy)">神様プロフィール</h2><div id="profile"><div class="card empty">神様の名前を押すと、ここにプロフィールが出ます。</div></div></section>
+<section><h2 class="sec-head">神社</h2><div id="shrines"></div></section>
+<section id="profile-sec"><h2 class="sec-head">神様プロフィール</h2><div id="profile"><div class="card empty">神様の名前を押すと、ここにプロフィールが出ます。</div></div></section>
 </div>
-<section class="card"><h2>このデータベースについて</h2>
-<p style="font-size:14px">祭神は各神社の公式サイト等の表記を優先して収録しています（本殿・相殿が中心で、摂社・末社は含みません）。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。ホツマツタエ・クジホンキ（先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。収録は有名どころから始めて、順次増やしていきます。</p></section>
+<section class="card about"><h2>このデータベースについて</h2>
+<p>祭神は各神社の公式サイト等の表記を優先して収録しています（本殿・相殿が中心で、摂社・末社は含みません）。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。ホツマツタエ・クジホンキ（先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。収録は有名どころから始めて、順次増やしていきます。</p></section>
 </main>
 <footer><div class="wrap">
 <p class="note">本サイトは非公式の個人ツールです。祭神・系譜などの情報は神社公式サイトや公開資料に基づく概略です。諸説があり、学術的な正確さを保証するものではありません。</p>
@@ -160,4 +272,17 @@ function bindKami(){document.querySelectorAll("[data-kami]").forEach(el=>{el.onc
 document.getElementById("q").addEventListener("input",renderShrines);
 prefSel.addEventListener("change",renderShrines);
 renderShrines();renderProfile("天照大御神");
-</script></body></html>
+</script>
+<script>
+(function(){
+var btn=document.getElementById("themeToggle");
+if(!btn)return;
+btn.addEventListener("click",function(){
+var dark=document.documentElement.getAttribute("data-theme")==="dark";
+if(dark){document.documentElement.removeAttribute("data-theme");}
+else{document.documentElement.setAttribute("data-theme","dark");}
+try{localStorage.setItem("shrine-theme",dark?"light":"dark");}catch(e){}
+});
+})();
+</script>
+</body></html>
