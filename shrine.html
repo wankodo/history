@@ -380,6 +380,8 @@ sh._nameKeys=normKeys(sh.shrine);});
 const KAMI_INDEX=[...KAMI_NAMES].map(k=>({name:k,hay:normKeys(k).concat(PROFILES[k]&&PROFILES[k].kana?normKeys(PROFILES[k].kana):[]).join(" ")}));
 function matchTokens(hay,q){const toks=q.trim().split(/[\s　]+/).filter(Boolean);
 return toks.every(t=>normKeys(t).some(k=>hay.includes(k))||hay.includes(norm(t)));}
+function prepareQuery(q){return q.trim().split(/[\s　]+/).filter(Boolean).map(t=>({keys:normKeys(t),norm:norm(t)}));}
+function matchPrepared(hay,prepared){return prepared.every(t=>t.keys.some(k=>hay.includes(k))||hay.includes(t.norm));}
 const prefSel=document.getElementById("pref"), sysSel=document.getElementById("system");
 [...new Set(ALL_SHRINES.map(s=>s.pref).filter(Boolean))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;prefSel.appendChild(o);});
 [...new Set(ALL_SHRINES.flatMap(s=>s.system||[]))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;sysSel.appendChild(o);});
@@ -400,10 +402,10 @@ let map=null,mapLayer=null;
 function initMap(){
 if(map||typeof L==="undefined")return;
 map=L.map("map",{worldCopyJump:true,minZoom:2,maxZoom:12,renderer:L.canvas()}).setView([36.5,138.5],5);
-fetch("land.geojson").then(r=>r.json()).then(g=>{
+mapLayer=L.layerGroup().addTo(map);
+try{fetch("land.geojson").then(r=>r.json()).then(g=>{
 L.geoJSON(g,{style:{color:"#b9b4a6",weight:0.6,fillColor:"#e9e5da",fillOpacity:0.9}}).addTo(map);
-drawMap(lastList);}).catch(()=>drawMap(lastList));
-mapLayer=L.layerGroup().addTo(map);}
+drawMap(lastList);}).catch(()=>drawMap(lastList));}catch(e){drawMap(lastList);}}
 function drawMap(list){
 if(!map||!mapLayer)return;mapLayer.clearLayers();
 const pts=list.filter(s=>typeof s.lat==="number"&&typeof s.lon==="number");
@@ -434,7 +436,7 @@ document.getElementById("shrines").innerHTML=shown.length?shown.map(sh=>
 :'<div class="card empty">見つかりませんでした。表記を変えて試してください。</div>';
 document.getElementById("moreBox").innerHTML=list.length>showLimit?'<button class="chip" id="moreBtn">もっと表示する（残り '+(list.length-showLimit).toLocaleString()+' 社）</button>':"";
 const mb=document.getElementById("moreBtn");if(mb)mb.onclick=()=>{showLimit+=120;renderShrines(false);};
-bindKami();initMap();drawMap(list);}
+bindKami();try{initMap();drawMap(list);}catch(e){}}
 function relLinks(names){return names&&names.length?names.map(n=>'<span class="rel" data-kami="'+esc(n)+'">'+esc(n)+'</span>').join("、"):"—";}
 function renderProfile(kami){
 currentKami=kami;const p=PROFILES[kami];const box=document.getElementById("profile");
