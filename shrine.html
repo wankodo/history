@@ -115,7 +115,7 @@ html[data-theme="dark"] .tt-switch{border-color:var(--ink)}
 .kv{display:grid;grid-template-columns:118px 1fr;column-gap:22px}
 .kv dt{font-size:11px;letter-spacing:.22em;color:var(--ink-faint);padding-top:16px}
 .kv dd{letter-spacing:.04em;line-height:1.9}
-.rel{cursor:pointer;border-bottom:1px solid var(--ink-faint);padding-bottom:1px}
+.rel{cursor:pointer;border-bottom:1px solid var(--ink-faint);padding-bottom:1px} .co-group{display:block}.co-group+.co-group{margin-top:6px}.co-shrine{color:var(--accent)} .co-more{color:var(--ink-faint);font-size:12px}
 .rel:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .shrine-link{display:block;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.06em;cursor:pointer}
 .shrine-link:first-of-type{border-top:1px solid var(--line)}
@@ -540,23 +540,64 @@ document.getElementById("shrines").innerHTML=shown.length?shown.map(sh=>
 document.getElementById("moreBox").innerHTML=list.length>showLimit?'<button class="chip" id="moreBtn">もっと表示する（残り '+(list.length-showLimit).toLocaleString()+' 社）</button>':"";
 const mb=document.getElementById("moreBtn");if(mb)mb.onclick=()=>{showLimit+=120;renderShrines(false);};
 bindKami();try{initMap();drawMap(list);}catch(e){}}
-function relLinks(names){return names&&names.length?names.map(n=>'<span class="rel" data-kami="'+esc(n)+'">'+esc(n)+'</span>').join("、"):"—";}
+function cleanKamiDisplay(name){let s=String(name||"").trim().replace(/\?/g,"？"); s=s.replace(/同一神か？）？/g,"同一神か未確認）"); s=s.replace(/か？）/g,"か未確認）"); s=s.replace(/？）/g,"か未確認）"); s=s.replace(/？+$/,"（未確認）"); return s;}
+function kamiNameKey(name){return norm(String(name||"").replace(/[?？]/g,""));}
+function coEntryLinks(entries){return entries.map(e=>'<span class="rel" data-kami="'+esc(e.key)+'">'+esc(cleanKamiDisplay(e.display))+'</span>').join("、");}
+function cleanCoEntries(entries,kami,p){
+ const selfCanon=ALIAS[kami]||kami;
+ const selfKeys=new Set([kami,p&&p.name,p&&p.kana,...((p&&p.aliases)||[])].filter(Boolean).map(kamiNameKey));
+ const isSelf=e=>{const canon=ALIAS[e.key]||e.key; return canon===selfCanon||selfKeys.has(kamiNameKey(e.key))||selfKeys.has(kamiNameKey(e.display));};
+ let list=(entries||[]).filter(e=>e&&e.display&&e.key&&!isSelf(e));
+ /* 自分の名前の括弧内にある同一神候補は、別柱の合祀神として重ねて出さない */
+ const selfNames=[kami,p&&p.name].filter(Boolean);
+ list=list.filter(e=>!selfNames.some(n=>n.includes("同一神か")&&(n.includes("（"+e.display)||n.includes("("+e.display)||n.includes("（"+e.key)||n.includes("("+e.key))));
+ /* 括弧内の同一神候補・読み・別名が別項目として重複抽出されたものを除く */
+ list=list.filter(e=>!list.some(o=>o!==e&&(
+   (o.display.includes("（"+e.display)||o.display.includes("("+e.display)||o.display.includes("（"+e.key)||o.display.includes("("+e.key))&&
+   (o.display.includes("同一神か")||/^[ァ-ヶー]+$/.test(e.display)||o.display.includes("（"+e.display+"）")||o.display.includes("("+e.display+")"))
+ )));
+ const seen=new Set(),out=[];
+ for(const e of list){
+  const prof=PROFILES[e.key]||{};
+  const keys=[ALIAS[e.key]||e.key,e.key,e.display,prof.name,prof.kana].filter(Boolean).map(kamiNameKey);
+  if(keys.some(k=>seen.has(k)))continue;
+  keys.forEach(k=>seen.add(k));out.push(e);
+ }
+ return out;
+}
+function coEnshrinedHTML(kami,p,shs){
+ const groups=[];
+ const ordered=[...(shs||[])].sort((a,b)=>((p&&p.title&&b.shrine===p.title)?1:0)-((p&&p.title&&a.shrine===p.title)?1:0));
+ for(const sh of ordered){
+  const entries=(sh.kami||[]).map((display,i)=>({display,key:(sh.kamiCanon||[])[i]||display}));
+  const clean=cleanCoEntries(entries,kami,p);
+  if(clean.length)groups.push({shrine:sh.shrine,entries:clean});
+ }
+ if(!groups.length&&p&&p.coEnshrined&&p.coEnshrined.length&&(p.shrines||[]).length<=1){
+  const clean=cleanCoEntries(p.coEnshrined.map(n=>({display:n,key:n})),kami,p);
+  if(clean.length)groups.push({shrine:p.title||(p.shrines||[])[0]||"出典表記",entries:clean});
+ }
+ if(!groups.length)return "";
+ const shown=groups.slice(0,6);
+ return '<dt>合祀神（神社ごと）</dt><dd>'+shown.map(g=>'<span class="co-group"><span class="co-shrine">'+esc(g.shrine)+'</span>：'+coEntryLinks(g.entries)+'</span>').join("")+(groups.length>shown.length?'<span class="co-group co-more">ほか '+(groups.length-shown.length).toLocaleString()+' 社でも合祀</span>':"")+'</dd>';
+}
+function relLinks(names){if(!names||!names.length)return "—"; const seen=new Set(),out=[]; for(const n of names){const k=kamiNameKey(n);if(!k||seen.has(k))continue;seen.add(k);out.push(n);} return out.length?out.map(n=>'<span class="rel" data-kami="'+esc(n)+'">'+esc(cleanKamiDisplay(n))+'</span>').join("、"):"—";}
 function renderProfile(kami){
 currentKami=kami;const p=PROFILES[kami];const box=document.getElementById("profile");
 const shs=shrinesOf(kami);
-if(!p){box.innerHTML='<div class="card"><h2>'+esc(kami)+'</h2><div class="loc">祭神として収録（詳細プロフィールは未収録）</div>'
-+'<dl class="kv"><dt>何から生まれたか</dt><dd>未確認</dd></dl>'
+if(!p){box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(kami))+'</h2><div class="loc">祭神として収録（詳細プロフィールは未収録）</div>'
++'<dl class="kv">'+coEnshrinedHTML(kami,null,shs)+'<dt>何から生まれたか</dt><dd>未確認</dd></dl>'
 +'<h3>祀られている神社（収録分 '+shs.length+' 社）</h3>'+(shs.length?shs.slice(0,80).map(sh=>'<span class="shrine-link" data-shrine="'+esc(sh.shrine)+'">'+esc(sh.shrine)+' <span class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+'</span></span>').join(""):'<div class="empty">収録神社の中にはありません。</div>')
 +'</div>';bindProfileLinks(box);return;}
 const modeItems=(p.modes&&p.modes[currentMode])||[];
 const born=(p.bornFromMode&&p.bornFromMode[currentMode])||p.bornFrom||"";
-box.innerHTML='<div class="card"><h2>'+esc(p.name)+(p.kana?' <span class="loc">'+esc(p.kana)+'</span>':"")+'</h2>'+
+box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(p.name))+(p.kana?' <span class="loc">'+esc(p.kana)+'</span>':"")+'</h2>'+
 (p.title?'<div class="loc">'+esc(p.title)+'</div>':"")+figHTML(IMG.kami[kami],p.name)+
 '<dl class="kv">'+
 (p.domain?'<dt>何の神様か</dt><dd>'+esc(p.domain)+'</dd>':"")+
-((p.aliases&&p.aliases.length)?'<dt>別表記</dt><dd>'+esc(p.aliases.join("、"))+'</dd>':"")+
+((p.aliases&&p.aliases.length)?'<dt>別表記</dt><dd>'+esc(p.aliases.map(cleanKamiDisplay).join("、"))+'</dd>':"")+
 (p.category?'<dt>区分</dt><dd>'+esc(p.category)+'</dd>':"")+
-((p.coEnshrined&&p.coEnshrined.length)?'<dt>セットで祀られる神</dt><dd>'+relLinks(p.coEnshrined)+'</dd>':"")+
+coEnshrinedHTML(kami,p,shs)+
 (p.origin?'<dt>出身</dt><dd>'+esc(p.origin)+'</dd>':"")+
 (p.birth?'<dt>生まれた日</dt><dd>'+esc(p.birth)+'</dd>':"")+
 (p.death?'<dt>死んだ日</dt><dd>'+esc(p.death)+'</dd>':"")+
@@ -569,7 +610,7 @@ box.innerHTML='<div class="card"><h2>'+esc(p.name)+(p.kana?' <span class="loc">'
 (p.distinctReason?'<dt>区別の根拠</dt><dd>'+esc(p.distinctReason)+'</dd>':"")+
 (p.festivalEvidence?'<dt>行事・特色</dt><dd>'+esc(p.festivalEvidence)+'</dd>':"")+
 (p.mergeReason?'<dt>まとめた根拠</dt><dd>'+esc(p.mergeReason)+'</dd>':"")+
-(p.note?'<dt>注記</dt><dd>'+esc(p.note)+'</dd>':"")+
+(p.note?'<dt>注記</dt><dd>'+esc(cleanKamiDisplay(p.note))+'</dd>':"")+
 '</dl>'+
 '<h3>祀られている神社（収録分 '+shs.length+' 社）</h3>'+(shs.length?shs.slice(0,80).map(sh=>'<span class="shrine-link" data-shrine="'+esc(sh.shrine)+'">'+esc(sh.shrine)+' <span class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+'</span></span>').join("")+(shs.length>80?'<div class="src">ほか '+(shs.length-80)+' 社（検索で絞り込めます）</div>':""):'<div class="empty">収録神社の中にはありません。</div>')+
 '<h3>出典別の記述</h3><div class="modes">'+MODES.map(m=>'<button data-mode="'+m+'" aria-pressed="'+(m===currentMode)+'">'+modeLabel(m)+'</button>').join("")+'</div>'+
