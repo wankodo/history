@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>神社・祭神データベース｜歴史系ツール集</title>
+<title>神社神名録｜歴史系ツール集</title>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="icon" type="image/svg+xml" href="favicon-shrine.svg"><link rel="apple-touch-icon" href="favicon.png">
-<meta name="description" content="どの神社にどの神様が祀られているかを分類したデータベース。御神名で検索すると祀る神社が分かり、神社名で検索すると祭神と関係する神社が辿れます。神様の系譜・何の神様か・出身・出典別の記述も収録。">
+<meta name="description" content="どの神社にどの神様が祀られているかを分類した神社神名録。御神名で検索すると祀る神社が分かり、神社名で検索すると祭神と関係する神社が辿れます。神様の系譜・何の神様か・出身・出典別の記述も収録。">
 <meta property="og:type" content="website"><meta property="og:site_name" content="歴史系ツール集">
-<meta property="og:title" content="神社・祭神データベース">
-<meta property="og:description" content="御神名・神社名で検索できる、神社と祭神のデータベース。系譜と出典別の記述つき。">
+<meta property="og:title" content="神社神名録">
+<meta property="og:description" content="御神名・神社名で検索できる神社神名録。系譜と出典別の記述つき。">
 <meta property="og:url" content="https://wankodo.github.io/history/shrine.html">
 <meta property="og:image" content="https://wankodo.github.io/history/ogp-shrine.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://wankodo.github.io/history/ogp-shrine.png">
 <style>
 /* ============================================================
-神社・祭神データベース専用デザイン
+神社神名録専用デザイン
 方針：クリエイター名鑑と同じ展示室。紙に近い壁、墨色の細い文字、
 広い余白、明朝の見出し、アクセントは朱1色だけ。
 ============================================================ */
@@ -197,7 +197,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <header>
 <button type="button" class="theme-toggle" id="themeToggle" aria-label="明度を反転する"><span class="tt-label">反転</span><span class="tt-switch"><span class="tt-knob"></span></span></button>
 <p class="kicker">Shrine &amp; Kami</p>
-<h1>神社・祭神データベース</h1>
+<h1>神社神名録</h1>
 <p>どの神社にどの神様が祀られているか。御神名でも神社名でも検索できます。系譜は<a href="genealogy.html">家系図</a>とも連動しています。</p>
 <div class="rule" aria-hidden="true"></div>
 </header>
@@ -219,7 +219,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <p>神社で使われる道具・装束・神楽や雅楽の楽器などを、呼び名（読み）と用途つきで収録しています。別表記があるものは併記しています。</p>
 <div class="ctl" style="text-align:center;margin-top:18px"><label for="toolQ">道具を検索</label><input id="toolQ" type="search" placeholder="道具名・読み（例：おおぬさ、玉串、すず）" aria-label="道具を検索" style="font-family:var(--serif);font-size:16px;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--ink);padding:4px 2px 6px;width:min(400px,80vw);outline:none"></div>
 <div class="tools-grid" id="toolsGrid"></div></section>
-<section class="card about"><h2>このデータベースについて</h2>
+<section class="card about"><h2>この名録について</h2>
 <p>祭神は各神社の公式サイト・自治体等の紹介文・由緒の表記を優先し、延喜式神名帳・風土記等の史料、境内社・摂末社の祭神、合祀神、御霊・祖神、地方の氏神・産土神・地主神、歴史上の人物や地域功労者が神として祀られている例も収録しています。書籍や古典に名前が無い神でも、神社の紹介文から拾える範囲は入れています。紹介文に無い神名・系譜・神格は推測で作らず、名前が確認できないものは「祭神名不明」「地主神と伝わる」等の形で未確認として記録しています。比売神・姫神・比咩神・媛神等は、そのエリアの女性神という意味合いが強いため原則として神社・土地ごとに別の神として扱い、系列（総本社・分社・勧請元等）と、誰とセットで祀られているかが同じで同じ神と判断できる場合だけ、根拠を明記してまとめています。稲荷神社の祭神は宇迦之御魂神系・大宜都比売神系・保食神系・大歳神系等に分かれるため、「稲荷神」「稲荷大神」とだけある場合は一律に宇迦之御魂神へ寄せず、紹介文・由緒・相殿のセット・系列で確認できた系統だけを記録し、確認できないものは系統未確認として残しています。オオナムチ系（大己貴命・大国主命・大物主神・大穴牟遅神等）も、古い土地神を後からオオナムチとして祀っている可能性や、年中行事・祭礼・神事・由緒・ご神徳の特色が本来のオオナムチから離れている柱は、神社名・地名と特色の根拠を付けて別の神として扱っています。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。秀真伝（ホツマツタエ）・旧事本紀（クジホンキ、先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。竹内文書は昭和初期に公開された文書群で、原文まるごとはネットで無料公開されていないため、ここでは公開資料で確認できた範囲だけを収録しています。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。追加収録分は、OpenStreetMap（© OpenStreetMap contributors、ODbL 1.0）、Overture Maps Places（CDLA Permissive 2.0・Apache 2.0・CC0等の混在）、国税庁法人番号公表サイト（国税庁）の全件ダウンロードデータを加工して作成した静的データです。国税庁データは公共データ利用規約（第1.0版）に基づき、出典を明記して加工・編集しています。祭神の一部は、日本語版Wikipediaのダンプ（CC BY-SA）から事実項目だけを抽出し、出典リンクを付けています。御祭神は、島根・岐阜・愛媛に加え、石川・静岡・滋賀・鳥取・岡山・佐賀・長崎・香川・兵庫の各県神社庁公式一覧・個別ページと、Wikipedia都道府県別神社一覧でも補っています（各カードに祭神出典を表示）。追加収録分の祭神は、出典で確認できたものだけを表示し、確認できないものは「祭神：未確認」としています。系統は、祭神・神社名・由緒など確認できる範囲で付け、確認できない神社は「系統：不明」と表示しています。海外の神社も現存確認できる範囲で収録しています。神社の写真と神様の絵は、Wikimedia Commons等でパブリックドメイン・CC0・CC BY・CC BY-SA等のライセンスが明示されたものだけを使い、各画像の下に出典とライセンスを表記しています。権利確認が取れないものは載せていません。</p></section>
 </main>
 <footer><div class="wrap">
