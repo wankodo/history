@@ -420,7 +420,7 @@ function normalizeRegion(sh){
  }
  sh.pref=pref;sh.city=city;return sh;
 }
-const EXTRA=(window.SHRINE_EXTRA||[]).map(r=>normalizeRegion({shrine:r[0],pref:r[1],city:r[2],lat:r[3],lon:r[4],system:r[5]||[],kami:[...(r[6]||[])],kamiCanon:[...(r[12]||r[6]||[])],srcType:r[7],source:r[8]||"",address:r[9]||"",corporateNumber:r[10]||"",furigana:r[11]||"",extra:true}));
+const EXTRA=(window.SHRINE_EXTRA||[]).map(r=>normalizeRegion({shrine:r[0],pref:r[1],city:r[2],lat:r[3],lon:r[4],system:r[5]||[],kami:[...(r[6]||[])],kamiCanon:[...(r[12]||r[6]||[])],srcType:r[7],source:r[8]||"",address:r[9]||"",corporateNumber:r[10]||"",furigana:r[11]||"",note:r[13]||"",detailSources:r[14]||[],extra:true}));
 const ALL_SHRINES=SHRINES.map(normalizeRegion).concat(EXTRA);
 /* 神社―祭神関係（公式紹介文・延喜式神名帳・風土記・Wikipediaダンプ等から静的化）を結ぶ */
 (function(){
@@ -542,7 +542,7 @@ const KAMI_NAMES=new Set(Object.keys(PROFILES).filter(k=>{
 ALL_SHRINES.forEach(s=>{(s.kamiCanon||[]).forEach(k=>KAMI_NAMES.add(k));});
 /* 検索インデックス（部分一致・表記揺れ） */
 ALL_SHRINES.forEach(sh=>{
-const parts=[sh.shrine,sh.kana,sh.pref,sh.city,sh.rawPref,sh.rawCity,sh.address,sh.corporateNumber,sh.furigana,...(sh.system||[]),...(sh.kami||[]),...(sh.kamiCanon||[])];
+const parts=[sh.shrine,sh.kana,sh.pref,sh.city,sh.rawPref,sh.rawCity,sh.address,sh.corporateNumber,sh.furigana,sh.note,...(sh.system||[]),...(sh.kami||[]),...(sh.kamiCanon||[])];
 (sh.kamiCanon||[]).forEach(k=>{const p=PROFILES[k];if(p){if(p.kana)parts.push(p.kana);(p.aliases||[]).forEach(a=>parts.push(a));}});
 sh._hay=parts.filter(Boolean).map(x=>{const n=norm(x);return n+" "+n.replace(/之|乃|の/g,"");}).join(" ")
  +" "+(sh.kamiCanon||[]).flatMap(k=>normKeys(k)).join(" ");
@@ -597,8 +597,9 @@ return '<div class="sys">系統：'+esc(sys)+'</div>';}
 function kamiSourceHTML(sh){
  if(!sh.kamiSources||!sh.kamiSources.length)return "";
  return '<div class="src">祭神出典：'+sh.kamiSources.slice(0,3).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label)+'</a>').join("／")+(sh.kamiSources.length>3?" ほか":"")+'</div>';}
+function detailSourceHTML(sh){if(!sh.detailSources||!sh.detailSources.length)return "";return '<div class="src">詳細出典：'+sh.detailSources.map(x=>'<a href="'+esc(x[0])+'" target="_blank" rel="noopener">'+esc(x[1])+'</a>').join("／")+'</div>';}
 function sourceHTML(sh){
-const ks=kamiSourceHTML(sh);
+const ks=kamiSourceHTML(sh)+detailSourceHTML(sh);
 const unknown=(sh.kami&&sh.kami.length)?"":"／祭神：未確認";
 if(sh.extra){
 if(sh.srcType==="houjin")return '<div class="src">出典：国税庁法人番号公表サイト（国税庁）の全件データを加工して作成'+(sh.corporateNumber?"／法人番号 "+esc(sh.corporateNumber):"")+unknown+'</div>'+ks;
@@ -641,7 +642,7 @@ document.getElementById("shrines").innerHTML=shown.length?shown.map(sh=>
 '<div class="card"><h2>'+esc(sh.shrine)+kanaSpan(sh.kana)+"</h2>"+'<div class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+(sh.address?" "+esc(sh.address):"")+'</div>'
 +systemHTML(sh)+figHTML(IMG.shrines[sh.shrine],sh.shrine)+'<div>'+
 ((sh.kami&&sh.kami.length)?sh.kami.map((k,i)=>'<span class="kami" data-kami="'+esc((sh.kamiCanon||[])[i]||k)+'" title="'+esc((sh.kamiCanon||[])[i]||k)+'">'+esc(k)+'</span>').join(""):'<span class="loc">祭神：未確認</span>')+
-'</div>'+(sh.note?'<div class="src">'+esc(cleanDisplayText(sh.note))+'</div>':"")
+'</div>'+(sh.note?'<div class="src">'+String(sh.note).split(/\n+/).map(x=>esc(cleanDisplayText(x))).join('<br>')+'</div>':"")
 +sourceHTML(sh)+'</div>').join("")
 :'<div class="card empty">見つかりませんでした。表記を変えて試してください。</div>';
 document.getElementById("moreBox").innerHTML=list.length>showLimit?'<button class="chip" id="moreBtn">もっと表示する（残り '+(list.length-showLimit).toLocaleString()+' 社）</button>':"";
