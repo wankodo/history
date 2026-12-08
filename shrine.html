@@ -115,6 +115,8 @@ html[data-theme="dark"] .tt-switch{border-color:var(--ink)}
 .kv{display:grid;grid-template-columns:118px 1fr;column-gap:22px}
 .kv dt{font-size:11px;letter-spacing:.22em;color:var(--ink-faint);padding-top:16px}
 .kv dd{letter-spacing:.04em;line-height:1.9}
+#profile .kv ul.festival-list,#profile .kv ul.note-list{max-width:none;margin:0 !important;padding-left:1.15em !important;line-height:1.75}
+#profile .kv ul.festival-list li+li,#profile .kv ul.note-list li+li{margin-top:3px}
 .rel{cursor:pointer;border-bottom:1px solid var(--ink-faint);padding-bottom:1px} .co-group{display:block}.co-group+.co-group{margin-top:6px}.co-shrine{color:var(--accent)} .co-more{color:var(--ink-faint);font-size:12px}
 .rel:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .shrine-link{display:block;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.06em;cursor:pointer}
@@ -534,13 +536,215 @@ document.getElementById("shrines").innerHTML=shown.length?shown.map(sh=>
 '<div class="card"><h2>'+esc(sh.shrine)+'</h2><div class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+(sh.address?" "+esc(sh.address):"")+'</div>'
 +systemHTML(sh)+figHTML(IMG.shrines[sh.shrine],sh.shrine)+'<div>'+
 ((sh.kami&&sh.kami.length)?sh.kami.map((k,i)=>'<span class="kami" data-kami="'+esc((sh.kamiCanon||[])[i]||k)+'" title="'+esc((sh.kamiCanon||[])[i]||k)+'">'+esc(k)+'</span>').join(""):'<span class="loc">祭神：未確認</span>')+
-'</div>'+(sh.note?'<div class="src">'+esc(sh.note)+'</div>':"")
+'</div>'+(sh.note?'<div class="src">'+esc(cleanDisplayText(sh.note))+'</div>':"")
 +sourceHTML(sh)+'</div>').join("")
 :'<div class="card empty">見つかりませんでした。表記を変えて試してください。</div>';
 document.getElementById("moreBox").innerHTML=list.length>showLimit?'<button class="chip" id="moreBtn">もっと表示する（残り '+(list.length-showLimit).toLocaleString()+' 社）</button>':"";
 const mb=document.getElementById("moreBtn");if(mb)mb.onclick=()=>{showLimit+=120;renderShrines(false);};
 bindKami();try{initMap();drawMap(list);}catch(e){}}
 function cleanKamiDisplay(name){let s=String(name||"").trim().replace(/\?/g,"？"); s=s.replace(/同一神か？）？/g,"同一神か未確認）"); s=s.replace(/か？）/g,"か未確認）"); s=s.replace(/？）/g,"か未確認）"); s=s.replace(/？+$/,"（未確認）"); return s;}
+function cleanDisplayText(s){
+ let t=String(s||"").replace(/\s+/g," ").trim();
+ t=t.replace(/判定根拠：infobox祭神欄[:：]\s*/gi,"判定根拠：祭神の記載：");
+ t=t.replace(/infobox\s*(例祭|神事)[:：]\s*/gi,"$1：");
+ t=t.replace(/infobox祭神欄[:：]\s*/gi,"祭神の記載：");
+ t=t.replace(/infobox/gi,"");
+ t=t.replace(/File:[^・]*/gi,"");
+ t=t.replace(/={2,}\s*([^=]+?)\s*={2,}/g,"$1");
+ t=t.replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g,"$1");
+ t=t.replace(/セット=/g,"合祀神：");
+ t=t.replace(/^\[廃絶\]\s*/,"廃絶：");
+ t=t.replace(/\s*ほか本文参照$/,"ほか");
+ t=t.replace(/本文参照/g,"");
+ t=t.replace(/（\s*）|\(\s*\)/g,"");
+ return t.replace(/\s+/g," ").trim();
+}
+function splitTopLevel(s,delims){
+ const out=[];let cur="",depth=0;
+ for(const ch of String(s)){
+  if("（(".includes(ch))depth++;
+  if("）)".includes(ch))depth=Math.max(0,depth-1);
+  if(depth===0&&delims.includes(ch)){if(cur.trim())out.push(cur.trim());cur="";}
+  else cur+=ch;
+ }
+ if(cur.trim())out.push(cur.trim());
+ return out;
+}
+function splitSpacesTopLevel(s){
+ const out=[];let cur="",depth=0;
+ for(const ch of String(s)){
+  if("（(".includes(ch))depth++;
+  if("）)".includes(ch))depth=Math.max(0,depth-1);
+  if(depth===0&&/\s/.test(ch)){if(cur.trim())out.push(cur.trim());cur="";}
+  else cur+=ch;
+ }
+ if(cur.trim())out.push(cur.trim());
+ return out;
+}
+const DATE_RE=/(?:旧暦|毎年|毎月|月次|年次)?\s*(?:\d{1,2}月(?:\d{1,2}日|第[1-5][月火水木金土日]曜日?|初[午卯辰巳午未申酉戌亥子丑寅]日?|上旬|中旬|下旬|末)?|\d{1,2}日|冬至日|夏至日|春分日|秋分日|節分|元旦|大晦日)/;
+const EVENT_SUFFIX_RE=/(祭|神事|行事|祭礼|祭典|式|舞|渡御|神楽|流鏑馬|茅の輪くぐり|放生会|巫射|夏越|豆まき|獅子舞|牛鬼|さいれん坊主)$/;
+function isDateOnly(s){
+ const t=s.replace(/^[（(]|[）)]$/g,"").trim();
+ return /^(?:旧暦|毎年|毎月)?\s*(?:\d{1,2}月(?:\d{1,2}日(?:\s*[-〜~]\s*\d{1,2}日)?|第[1-5][月火水木金土日]曜日?|初[午卯辰巳午未申酉戌亥子丑寅]日?|上旬|中旬|下旬|末)?|\d{1,2}日|冬至日|夏至日|春分日|秋分日|節分|元旦|大晦日)(?:頃|前後|に最も近い[月火水木金土日]曜日?|に近い[月火水木金土日]曜日?|近い[月火水木金土日]曜日?)?$/.test(t);
+}
+function splitSpaceGroups(s){
+ const toks=splitSpacesTopLevel(s);
+ if(toks.length<2)return toks;
+ const groups=[];let cur=[];
+ const flush=()=>{if(cur.length)groups.push(cur.join(" "));cur=[];};
+ for(let i=0;i<toks.length;i++){
+  const tok=toks[i], prev=cur[cur.length-1]||"", curText=cur.join(" ");
+  const startsParen=/^[（(]/.test(tok);
+  const tokDate=isDateOnly(tok)||/^(?:毎年|毎月|旧暦)?\d{1,2}月/.test(tok)||/^第[1-5][月火水木金土日]曜/.test(tok);
+  const prevComplete=/[）)]$/.test(prev)||EVENT_SUFFIX_RE.test(prev)||isDateOnly(prev)||DATE_RE.test(prev)&&/(?:日|曜日?|頃)$/.test(prev);
+  const curHasEvent=EVENT_SUFFIX_RE.test(curText.replace(/[（(][^）)]*[）)]/g,""))||/[）)]$/.test(curText);
+  if(cur.length&&isDateOnly(curText)&&tokDate)flush();
+  else if(cur.length&&!startsParen&&prevComplete&&(curHasEvent||isDateOnly(curText))&&!(tokDate&&!curHasEvent)){
+   // 「例大祭 毎年11月17日」のように行事名の直後の日付は同じ行に残す。
+   if(!(tokDate&&EVENT_SUFFIX_RE.test(prev)&&!/[）)]$/.test(prev)&&!isDateOnly(prev)))flush();
+  }
+  cur.push(tok);
+ }
+ flush();
+ return groups;
+}
+function splitEventList(s,proseSection=false){
+ let text=cleanDisplayText(s).replace(/^[|｜]\s*/,"").replace(/\s+：\s*/g,"：").trim();
+ if(!text||text==="本文参照")return [];
+ const slashParts=text.split(/\s+\/\s+|\n+/).map(x=>x.trim()).filter(Boolean);
+ const out=[];
+ for(let part of slashParts){
+  part=part.replace(/^[|｜]\s*/,"").trim();
+  if(!part||/^[\/・、|｜;；:：-]+$/.test(part))continue;
+  if(/^;\s*(?:主な)?(?:祭礼|神事|例祭|特殊神事)(?:・(?:祭礼|神事|例祭|特殊神事))?$/.test(part))continue;
+  part=part.replace(/^;\s*/,"");
+  if(proseSection&&/^(?:[^。]{0,60}(?:祭|神事|行事)[、・]){2,}/.test(part)){
+   const sentences=part.split("。").map(x=>x.trim()).filter(Boolean);
+   sentences.forEach((sentence,i)=>{
+    if(i===0&&/[、・]/.test(sentence))out.push(...splitEventList(sentence));
+    else out.push(sentence+"。");
+   });
+   continue;
+  }
+  if(part.includes("。")){
+   const sentences=part.split("。").map(x=>x.trim()).filter(Boolean);
+   const first=sentences[0]||"";
+   const firstChunks=splitTopLevel(first,"、・");
+   const firstIsEventList=first.length<=70&&firstChunks.length>=3&&firstChunks.every(c=>EVENT_SUFFIX_RE.test(c.replace(/[（(][^）)]*[）)]/g,""))||isDateOnly(c));
+   if(firstIsEventList){
+    out.push(...splitEventList(first));
+    sentences.slice(1).forEach(sentence=>out.push(sentence+"。"));
+    continue;
+   }
+  }
+  const prose=proseSection||part.length>90||(part.includes("。")&&part.length>25);
+  if(prose){out.push(part);continue;}
+  const dash=part.split(/\s+-\s+/);
+  if(dash.length>1){
+   const tail=dash.slice(1).join(" - ");
+   if(isDateOnly(dash[0])&&/[、・]/.test(tail)){
+    out.push(...splitEventList(tail).map(x=>dash[0]+"："+x));continue;
+   }
+   const headItems=splitEventList(dash[0]);
+   if(headItems.length){headItems[headItems.length-1]+=" - "+tail;out.push(...headItems);continue;}
+  }
+  if(part.includes("。")){
+   const sentences=part.split("。").map(x=>x.trim()).filter(Boolean);
+   if(sentences.length>1||/[、・]/.test(sentences[0]||"")){
+    for(const sentence of sentences){
+     if(sentence.length<=70&&/[、・]/.test(sentence))out.push(...splitEventList(sentence));
+     else out.push(sentence+"。");
+    }
+    continue;
+   }
+  }
+  let chunks=splitTopLevel(part,"、・");
+  // 日付の羅列は同じ行事の日程としてまとめる。
+  if(chunks.length>1&&chunks.every(c=>isDateOnly(c)||/^\d{1,2}日$/.test(c))){
+   out.push(chunks.join("、"));continue;
+  }
+  // 「山開き祭・例大祭（5月8日）」のような複合名は日付を切り離さない。
+  if(chunks.length>1&&part.includes("・")&&chunks.some(c=>DATE_RE.test(c))&&chunks.some(c=>!DATE_RE.test(c))&&!part.includes("、")){
+   chunks=[part];
+  }
+  for(const chunk of chunks){
+   for(const g of splitSpaceGroups(chunk)){
+    const v=g.replace(/^[|｜]\s*/,"").trim();
+    if(v&&v!=="本文参照")out.push(v);
+   }
+  }
+ }
+ return out;
+}
+function festivalLines(raw){
+ const s=String(raw||"").trim();
+ if(!s)return [];
+ const marker=/infobox\s+(例祭|神事)[:：]|\[([^\]]+)\]\s*/gi;
+ const segments=[];let m,lastIndex=0,lastLabel=null,lastKind=null,seen=false;
+ while((m=marker.exec(s))){
+  const before=s.slice(lastIndex,m.index).replace(/・\s*$/,"").trim();
+  if(seen||before)segments.push({kind:lastKind,label:lastLabel,text:before});
+  seen=true;
+  lastKind=m[1]?"infobox":"section";
+  lastLabel=m[1]||m[2];
+  lastIndex=marker.lastIndex;
+ }
+ const tail=s.slice(lastIndex).replace(/・\s*$/,"").trim();
+ if(seen||tail)segments.push({kind:lastKind,label:lastLabel,text:tail});
+ const genericLabel=label=>/^(?:主な|特殊|その他の)?(?:祭事|祭礼|祭祀|年中行事|神事|行事|祭典|例祭|例祭日|祭礼日|年間祭事|年間行事|定例行事|祭事一覧)(?:[・と/／](?:祭事|祭礼|祭祀|年中行事|神事|行事|祭典|例祭))*$/.test(label)||/^年間行事（\d{4}年）$/.test(label)||/^(?:祭事|祭礼|行事)等$/.test(label);
+ const lines=[];
+ for(const seg of segments){
+  let text=cleanDisplayText(seg.text);
+  if(!text||text==="本文参照")continue;
+  if(seg.kind==="infobox"){
+   const items=splitEventList(text);
+   for(const item of items){
+    if(item==="不明")lines.push(seg.label+"：不明");
+    else if(seg.label==="例祭"&&isDateOnly(item))lines.push("例祭："+item);
+    else lines.push(item);
+   }
+  }else if(seg.kind==="section"&&genericLabel(seg.label)){
+   lines.push(...splitEventList(text));
+  }else if(seg.kind==="section"){
+   const items=splitEventList(text,true);
+   items.forEach((item,i)=>lines.push(i===0&&!item.includes(seg.label)?seg.label+"："+item:item));
+  }else{
+   lines.push(...splitEventList(text));
+  }
+ }
+ const seenKeys=new Set(),out=[];
+ const keyOf=v=>v.replace(/^(?:例祭|神事)：/,"").replace(/[\s　・、,，:：()（）「」『』\[\]]/g,"").toLowerCase();
+ for(const line of lines){
+  const v=cleanDisplayText(line).replace(/^[・、|｜]\s*/,"").trim();
+  if(!v||/^（[^）]*出典）$/.test(v)||/^\d{1,2}月$/.test(v)||/^\d{4}$/.test(v)||/^[『「（(]$/.test(v)||/^[\/・、|｜;；:：-]+$/.test(v))continue;
+  const k=keyOf(v);
+  if(seenKeys.has(k))continue;
+  seenKeys.add(k);out.push(v);
+ }
+ // 例祭の日付だけの行は、同じ日付の例大祭名がある場合は重複として落とす。
+ return out.filter((line,i)=>{
+  const m=line.match(/^例祭：(.+)$/);
+  if(!m||!isDateOnly(m[1]))return true;
+  return !out.some((o,j)=>j!==i&&/(?:例大祭|例祭)/.test(o)&&o.includes(m[1]));
+ });
+}
+function noteLines(raw){
+ const text=cleanDisplayText(raw);
+ if(!text)return [];
+ return text.split(/(?=判定根拠：)/).map(x=>x.trim()).filter(Boolean);
+}
+function festivalHTML(raw){
+ const lines=festivalLines(raw);
+ if(!lines.length)return "";
+ return '<dt>行事・特色</dt><dd><ul class="festival-list">'+lines.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></dd>';
+}
+
+function noteHTML(raw){
+ const lines=noteLines(cleanKamiDisplay(raw));
+ if(!lines.length)return "";
+ if(lines.length===1)return '<dt>注記</dt><dd>'+esc(lines[0])+'</dd>';
+ return '<dt>注記</dt><dd><ul class="note-list">'+lines.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></dd>';
+}
 function kamiNameKey(name){return norm(String(name||"").replace(/[?？]/g,""));}
 function coEntryLinks(entries){return entries.map(e=>'<span class="rel" data-kami="'+esc(e.key)+'">'+esc(cleanKamiDisplay(e.display))+'</span>').join("、");}
 function cleanCoEntries(entries,kami,p){
@@ -592,34 +796,34 @@ if(!p){box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(kami))+'</h2>
 const modeItems=(p.modes&&p.modes[currentMode])||[];
 const born=(p.bornFromMode&&p.bornFromMode[currentMode])||p.bornFrom||"";
 box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(p.name))+(p.kana?' <span class="loc">'+esc(p.kana)+'</span>':"")+'</h2>'+
-(p.title?'<div class="loc">'+esc(p.title)+'</div>':"")+figHTML(IMG.kami[kami],p.name)+
+(p.title?'<div class="loc">'+esc(cleanDisplayText(p.title))+'</div>':"")+figHTML(IMG.kami[kami],p.name)+
 '<dl class="kv">'+
-(p.domain?'<dt>何の神様か</dt><dd>'+esc(p.domain)+'</dd>':"")+
-((p.aliases&&p.aliases.length)?'<dt>別表記</dt><dd>'+esc(p.aliases.map(cleanKamiDisplay).join("、"))+'</dd>':"")+
-(p.category?'<dt>区分</dt><dd>'+esc(p.category)+'</dd>':"")+
+(p.domain?'<dt>何の神様か</dt><dd>'+esc(cleanDisplayText(p.domain))+'</dd>':"")+
+((p.aliases&&p.aliases.length)?'<dt>別表記</dt><dd>'+esc(p.aliases.map(n=>cleanDisplayText(cleanKamiDisplay(n))).join("、"))+'</dd>':"")+
+(p.category?'<dt>区分</dt><dd>'+esc(cleanDisplayText(p.category))+'</dd>':"")+
 coEnshrinedHTML(kami,p,shs)+
-(p.origin?'<dt>出身</dt><dd>'+esc(p.origin)+'</dd>':"")+
-(p.birth?'<dt>生まれた日</dt><dd>'+esc(p.birth)+'</dd>':"")+
-(p.death?'<dt>死んだ日</dt><dd>'+esc(p.death)+'</dd>':"")+
-(p.age?'<dt>享年</dt><dd>'+esc(p.age)+'</dd>':"")+
+(p.origin?'<dt>出身</dt><dd>'+esc(cleanDisplayText(p.origin))+'</dd>':"")+
+(p.birth?'<dt>生まれた日</dt><dd>'+esc(cleanDisplayText(p.birth))+'</dd>':"")+
+(p.death?'<dt>死んだ日</dt><dd>'+esc(cleanDisplayText(p.death))+'</dd>':"")+
+(p.age?'<dt>享年</dt><dd>'+esc(cleanDisplayText(p.age))+'</dd>':"")+
 '<dt>親</dt><dd>'+relLinks(p.parents)+'</dd>'+
-((!p.parents||!p.parents.length)?'<dt>何から生まれたか</dt><dd>'+esc(born||"未確認")+(p.bornNote&&!born?'<br><span class="loc">'+esc(p.bornNote)+'</span>':"")+'</dd>':(born?'<dt>何から生まれたか</dt><dd>'+esc(born)+'</dd>':""))+
+((!p.parents||!p.parents.length)?'<dt>何から生まれたか</dt><dd>'+esc(cleanDisplayText(born)||"未確認")+(p.bornNote&&!born?'<br><span class="loc">'+esc(cleanDisplayText(p.bornNote))+'</span>':"")+'</dd>':(born?'<dt>何から生まれたか</dt><dd>'+esc(cleanDisplayText(born))+'</dd>':""))+
 '<dt>配偶者</dt><dd>'+relLinks(p.spouses)+'</dd>'+
 '<dt>子</dt><dd>'+relLinks(p.children)+'</dd>'+
-(p.fate?'<dt>最期</dt><dd>'+esc(p.fate)+'</dd>':"")+
-(p.distinctReason?'<dt>区別の根拠</dt><dd>'+esc(p.distinctReason)+'</dd>':"")+
-(p.festivalEvidence?'<dt>行事・特色</dt><dd>'+esc(p.festivalEvidence)+'</dd>':"")+
-(p.mergeReason?'<dt>まとめた根拠</dt><dd>'+esc(p.mergeReason)+'</dd>':"")+
-(p.note?'<dt>注記</dt><dd>'+esc(cleanKamiDisplay(p.note))+'</dd>':"")+
+(p.fate?'<dt>最期</dt><dd>'+esc(cleanDisplayText(p.fate))+'</dd>':"")+
+(p.distinctReason?'<dt>区別の根拠</dt><dd>'+esc(cleanDisplayText(p.distinctReason))+'</dd>':"")+
+festivalHTML(p.festivalEvidence)+
+(p.mergeReason?'<dt>まとめた根拠</dt><dd>'+esc(cleanDisplayText(p.mergeReason))+'</dd>':"")+
+noteHTML(p.note)+
 '</dl>'+
 '<h3>祀られている神社（収録分 '+shs.length+' 社）</h3>'+(shs.length?shs.slice(0,80).map(sh=>'<span class="shrine-link" data-shrine="'+esc(sh.shrine)+'">'+esc(sh.shrine)+' <span class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+'</span></span>').join("")+(shs.length>80?'<div class="src">ほか '+(shs.length-80)+' 社（検索で絞り込めます）</div>':""):'<div class="empty">収録神社の中にはありません。</div>')+
 '<h3>出典別の記述</h3><div class="modes">'+MODES.map(m=>'<button data-mode="'+m+'" aria-pressed="'+(m===currentMode)+'">'+modeLabel(m)+'</button>').join("")+'</div>'+
 (currentMode==="ホツマツタエ"||currentMode==="クジホンキ"||currentMode==="竹内文書"?'<p class="src">後世に成立・伝来した文献の記述です。記紀とは異なる場合があります。</p>':"")+
-(modeItems.length?'<ul style="margin:6px 0;padding-left:20px;font-size:14px">'+modeItems.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>'
+(modeItems.length?'<ul style="margin:6px 0;padding-left:20px;font-size:14px">'+modeItems.map(t=>'<li>'+esc(cleanDisplayText(t))+'</li>').join("")+'</ul>'
 :'<div class="empty">「'+esc(modeLabel(currentMode))+'」には、この神様の記述を確認できていません。</div>')+
-(p.source?'<div class="src">出典：'+esc(p.source)+'</div>':"")+
-((p.sources&&p.sources.length)?'<div class="src">出典：'+p.sources.slice(0,6).map(x=>x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label||x.url)+'</a>':esc(x.label||"")).join("／")+'</div>':"")+
-((p.shrines&&p.shrines.length&&!shs.length)?'<div class="src">祀られている神社（出典表記）：'+esc(p.shrines.join("、"))+'</div>':"")+
+(p.source?'<div class="src">出典：'+esc(cleanDisplayText(p.source))+'</div>':"")+
+((p.sources&&p.sources.length)?'<div class="src">出典：'+p.sources.slice(0,6).map(x=>x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(cleanDisplayText(x.label||x.url))+'</a>':esc(cleanDisplayText(x.label||""))).join("／")+'</div>':"")+
+((p.shrines&&p.shrines.length&&!shs.length)?'<div class="src">祀られている神社（出典表記）：'+esc(cleanDisplayText(p.shrines.join("、")))+'</div>':"")+
 '</div>';
 bindProfileLinks(box);
 box.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{currentMode=b.dataset.mode;renderProfile(currentKami);});}
