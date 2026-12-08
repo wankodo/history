@@ -388,7 +388,7 @@ if(base.endsWith(suf)&&base.length>suf.length)out.add(base.slice(0,-suf.length))
 /* 送り仮名・助詞の有無 */
 out.add(base.replace(/之/g,"").replace(/乃/g,"").replace(/の/g,""));
 return [...out].filter(Boolean);}
-function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function hira(s){return String(s||"").replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));} function kanaSpan(k){return k?' <span class="loc">'+esc(hira(k))+"</span>":"";} function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function figHTML(im,alt){if(!im)return "";
 return '<figure class="fig"><img src="'+esc(im.src)+'" alt="'+esc(alt)+'" loading="lazy">'
 +'<figcaption>'+(im.artist?esc(im.artist)+' ／ ':'')
@@ -497,7 +497,7 @@ ALL_SHRINES.forEach(sh=>{
  const kept=[...best.values()];
  sh.kami=kept.map(x=>x.display);sh.kamiCanon=kept.map(x=>x.key);
 });
-/* 神社名の読み（法人フリガナ・出典確認分。確認できないものは読み未確認） */
+/* 神社名の読み（法人フリガナ・出典確認分。確認できないものは読み欄を出さない） */
 (function(){
  const supp=window.SHRINE_NAME_KANA||{};
  const namePrefCount=new Map();
@@ -591,7 +591,7 @@ const pts=list.filter(s=>typeof s.lat==="number"&&typeof s.lon==="number");
 const step=pts.length>4000?Math.ceil(pts.length/4000):1;
 for(let i=0;i<pts.length;i+=step){const sh=pts[i];
 const m=L.circleMarker([sh.lat,sh.lon],{radius:pts.length>500?2.2:4,color:"#a03c31",weight:1,fillColor:"#a03c31",fillOpacity:0.55});
-m.bindPopup("<b>"+esc(sh.shrine)+"</b>"+(sh.kana?"（"+esc(sh.kana)+"）":"")+"<br>"+esc(sh.pref||"")+" "+esc(sh.city||"")+"<br>系統："+esc((sh.system||[]).join("・")||"不明"));
+m.bindPopup("<b>"+esc(sh.shrine)+"</b>"+(sh.kana?"（"+esc(hira(sh.kana))+"）":"")+"<br>"+esc(sh.pref||"")+" "+esc(sh.city||"")+"<br>系統："+esc((sh.system||[]).join("・")||"不明"));
 m.on("click",()=>{document.getElementById("q").value=sh.shrine;showLimit=60;renderShrines(false);});
 m.addTo(mapLayer);}}
 function renderShrines(resetLimit=true){
@@ -610,7 +610,7 @@ kbox.innerHTML=ks.length?'<div class="klabel">御神名の候補</div>'+ks.map(k
 else kbox.innerHTML="";
 const shown=list.slice(0,showLimit);
 document.getElementById("shrines").innerHTML=shown.length?shown.map(sh=>
-'<div class="card"><h2>'+esc(sh.shrine)+' <span class="loc">'+esc(sh.kana||"読み未確認")+'</span></h2><div class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+(sh.address?" "+esc(sh.address):"")+'</div>'
+'<div class="card"><h2>'+esc(sh.shrine)+kanaSpan(sh.kana)+"</h2>"+'<div class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+(sh.address?" "+esc(sh.address):"")+'</div>'
 +systemHTML(sh)+figHTML(IMG.shrines[sh.shrine],sh.shrine)+'<div>'+
 ((sh.kami&&sh.kami.length)?sh.kami.map((k,i)=>'<span class="kami" data-kami="'+esc((sh.kamiCanon||[])[i]||k)+'" title="'+esc((sh.kamiCanon||[])[i]||k)+'">'+esc(k)+'</span>').join(""):'<span class="loc">祭神：未確認</span>')+
 '</div>'+(sh.note?'<div class="src">'+esc(cleanDisplayText(sh.note))+'</div>':"")
@@ -870,13 +870,13 @@ function renderProfile(kami){
 const canon=canonKami(kami);if(canon!==kami&&PROFILES[canon])kami=canon;
 currentKami=kami;const p=PROFILES[kami];const box=document.getElementById("profile");
 const shs=shrinesOf(kami);
-if(!p){box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(kami))+' <span class="loc">'+esc((window.SHRINE_KAMI_KANA||{})[kami]||"読み未確認")+'</span></h2><div class="loc">祭神として収録（詳細プロフィールは未収録）</div>'
+if(!p){box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(kami))+kanaSpan((window.SHRINE_KAMI_KANA||{})[kami])+"</h2>"+'<div class="loc">祭神として収録（詳細プロフィールは未収録）</div>'
 +'<dl class="kv">'+coEnshrinedHTML(kami,null,shs)+'<dt>何から生まれたか</dt><dd>未確認</dd></dl>'
 +'<h3>祀られている神社（収録分 '+shs.length+' 社）</h3>'+(shs.length?shs.slice(0,80).map(sh=>'<span class="shrine-link" data-shrine="'+esc(sh.shrine)+'">'+esc(sh.shrine)+' <span class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+'</span></span>').join(""):'<div class="empty">収録神社の中にはありません。</div>')
 +'</div>';bindProfileLinks(box);return;}
 const modeItems=(p.modes&&p.modes[currentMode])||[];
 const born=(p.bornFromMode&&p.bornFromMode[currentMode])||p.bornFrom||"";
-box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(p.name))+' <span class="loc">'+esc(p.kana||"読み未確認")+'</span></h2>'+
+box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(p.name))+kanaSpan(p.kana)+"</h2>"+
 (p.title?'<div class="loc">'+esc(cleanDisplayText(p.title))+'</div>':"")+figHTML(IMG.kami[kami],p.name)+
 '<dl class="kv">'+
 (p.domain?'<dt>何の神様か</dt><dd>'+esc(cleanDisplayText(p.domain))+'</dd>':"")+
