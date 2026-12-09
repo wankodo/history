@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>日本の氏族と神々の家系図（5,765人収録）｜歴史系ツール集</title>
-<link rel="canonical" href="https://wankodo.github.io/history/genealogy.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/history/genealogy.html">
 <link rel="icon" type="image/svg+xml" href="favicon-genealogy.svg">
 <meta name="description" content="日本の氏族と神話の家系図を、地図のように拡大縮小しながらたどれるページ。19の家系、5,765人を収録。">
 <!-- Google tag (gtag.js) -->
@@ -279,7 +279,7 @@ aside .src{font-size:11px; color:var(--mut); margin-left:4px}
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">歴史系ツール集</a><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><span class="sb-tool">家系図</span></span></div></div>
+<div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">歴史系ツール集</a><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><span class="sb-tool">家系図</span></span></div></div>
 <header>
   <div class="hd-row">
     <div class="brand">
@@ -343,7 +343,7 @@ aside .src{font-size:11px; color:var(--mut); margin-left:4px}
 <footer>
   当サイトの内容の無断転載・埋め込みリンク・プログラムの複製転用を禁止します（リンクは自由です）。© 2026 andy（わんこ堂）<br>
   制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）
-  <p class="pp-footer"><a class="pp-link" href="https://wankodo.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" href="https://wankodo.github.io/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+  <p class="pp-footer"><a class="pp-link" href="https://yorozu-dougubako.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" href="https://yorozu-dougubako.github.io/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 <script>
 "use strict";
@@ -1060,8 +1060,29 @@ function nameMatches(m, q){
   return targets.some(function(t){ var nt = normName(t); return nt && (nt.indexOf(nq) >= 0 || nq.indexOf(nt) >= 0); });
 }
 var searchInput = document.getElementById("searchInput"), candBox = document.getElementById("candidates");
+/* ?q= ディープリンク対応：人物名のロングテール検索の着地先。
+   URLの ?q= を検索ボックスへ入れ、検索のたびにURL・タイトル・説明文へ反映する（履歴は汚さない）。 */
+var DEFAULT_TITLE = document.title;
+var metaDesc = document.querySelector('meta[name="description"]');
+var DEFAULT_DESC = metaDesc ? metaDesc.getAttribute("content") : "";
+function syncSearchUrl(raw){
+  var q = String(raw || "").trim();
+  try{
+    var url = new URL(location.href);
+    if (q) url.searchParams.set("q", q); else url.searchParams.delete("q");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }catch(e){}
+  if (q){
+    document.title = q + "｜日本の氏族と神々の家系図";
+    if (metaDesc) metaDesc.setAttribute("content", "「" + q + "」の検索結果。日本の氏族と神話の家系図（19の家系、5,765人収録）で、親子・夫婦の繋がりを辿れます。");
+  }else{
+    document.title = DEFAULT_TITLE;
+    if (metaDesc) metaDesc.setAttribute("content", DEFAULT_DESC);
+  }
+}
 function updateCandidates(){
   var q = searchInput.value.trim();
+  syncSearchUrl(q);
   if (!q){ candBox.innerHTML = ""; return; }
   var hits = [];
   CLANS.forEach(function(c){ c.members.forEach(function(m){ if (nameMatches(m, q)) hits.push({clan: c, m: m}); }); });
@@ -1169,6 +1190,10 @@ function setClan(id){
 var tabsBox = document.getElementById("clanTabs");
 tabsBox.insertAdjacentHTML("beforeend", CLANS.map(function(c){ return '<button class="clantab" type="button" data-clan="' + esc(c.id) + '">' + esc(c.short || c.name) + "</button>"; }).join(""));
 tabsBox.querySelectorAll(".clantab").forEach(function(t){ t.addEventListener("click", function(){ setClan(t.dataset.clan); }); });
+try{
+  var initialQ = new URLSearchParams(location.search).get("q");
+  if (initialQ){ searchInput.value = initialQ; updateCandidates(); }
+}catch(e){}
 setClan("genji");
 </script>
 <div class="pp-overlay" data-pp-overlay>

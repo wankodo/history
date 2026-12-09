@@ -12,13 +12,13 @@
 <meta property="og:site_name" content="歴史系ツール集">
 <meta property="og:title" content="世界の歴代の統治者">
 <meta property="og:description" content="年代を選ぶと、その時代に世界中で国を治めていた皇帝・王・大統領・首相などを、世界地図の上に顔写真つきで表示します。当時の国境の色分けつき。">
-<meta property="og:url" content="https://wankodo.github.io/history/rulers.html">
-<link rel="canonical" href="https://wankodo.github.io/history/rulers.html">
-<meta property="og:image" content="https://wankodo.github.io/history/ogp.png?v=2">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/history/rulers.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/history/rulers.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/history/ogp.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/history/ogp.png?v=2">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/history/ogp.png?v=2">
 <link rel="stylesheet" href="leaflet.css">
 <style>
 :root{
@@ -139,7 +139,7 @@ html[data-color="aka"] .credit{color:#97816d}
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "url": "https://wankodo.github.io/history/rulers.html",
+  "url": "https://yorozu-dougubako.github.io/history/rulers.html",
   "name": "世界の歴代の統治者",
   "description": "年代を選ぶと、その時代に世界中で国を治めていた皇帝・王・大統領・首相などを、世界地図の上に顔写真つきで表示します。当時の国境の色分け、地域ごとの拡大表示つき。",
   "applicationCategory": "EducationApplication",
@@ -153,7 +153,7 @@ html[data-color="aka"] .credit{color:#97816d}
   },
   "isPartOf": {
     "@type": "WebSite",
-    "url": "https://wankodo.github.io/history/",
+    "url": "https://yorozu-dougubako.github.io/history/",
     "name": "歴史系ツール集"
   }
 }
@@ -182,7 +182,7 @@ gtag('config', 'G-QQ4435VBMK');
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">歴史系ツール集</a><span class="sb-tool">世界の歴代の統治者</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><div class="rulers-color-switch" role="group" aria-label="配色切替"><button type="button" data-rulers-color="kon" aria-pressed="true">紺金</button><button type="button" data-rulers-color="aka" aria-pressed="false">赤金</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">歴史系ツール集</a><span class="sb-tool">世界の歴代の統治者</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="rulers-color-switch" role="group" aria-label="配色切替"><button type="button" data-rulers-color="kon" aria-pressed="true">紺金</button><button type="button" data-rulers-color="aka" aria-pressed="false">赤金</button></div></span></div></div>
 
 <header>
   <div class="wrap">
@@ -279,7 +279,7 @@ gtag('config', 'G-QQ4435VBMK');
     </div>
     <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
-    <p class="pp-footer"><a class="pp-link" href="https://wankodo.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" href="https://wankodo.github.io/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+    <p class="pp-footer"><a class="pp-link" href="https://yorozu-dougubako.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" href="https://yorozu-dougubako.github.io/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 </div>
@@ -700,9 +700,30 @@ function jumpToEgg(egg){
   if (map) map.flyTo([egg.lat, egg.lng], Math.max(map.getZoom(), 3), { duration: 0.8 });
   document.getElementById("detailCard").scrollIntoView({ behavior: "smooth", block: "center" });
 }
+/* ?q= ディープリンク対応：人物名・国名などのロングテール検索の着地先。
+   URLの ?q= を検索ボックスへ入れ、検索のたびにURL・タイトル・説明文へ反映する（履歴は汚さない）。 */
+var DEFAULT_TITLE = document.title;
+var metaDesc = document.querySelector('meta[name="description"]');
+var DEFAULT_DESC = metaDesc ? metaDesc.getAttribute("content") : "";
+function syncSearchUrl(raw){
+  var q = String(raw || "").trim();
+  try{
+    var url = new URL(location.href);
+    if (q) url.searchParams.set("q", q); else url.searchParams.delete("q");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }catch(e){}
+  if (q){
+    document.title = q + "｜世界の歴代の統治者";
+    if (metaDesc) metaDesc.setAttribute("content", "「" + q + "」の検索結果。紀元前3100年頃から現代までの皇帝・王・大統領・首相など8,961人を収録した統治者名鑑で、在位した時代と同時代の統治者を地図で辿れます。");
+  }else{
+    document.title = DEFAULT_TITLE;
+    if (metaDesc) metaDesc.setAttribute("content", DEFAULT_DESC);
+  }
+}
 function doSearch(){
   var input = document.getElementById("searchInput");
   var q = normStr(input.value);
+  syncSearchUrl(input.value);
   var box = document.getElementById("searchResults");
   var note = document.getElementById("searchNote");
   document.getElementById("searchClear").style.display = q ? "" : "none";
@@ -764,6 +785,10 @@ document.getElementById("searchClear").addEventListener("click", function(){
   doSearch();
   document.getElementById("searchInput").focus();
 });
+try{
+  var initialQ = new URLSearchParams(location.search).get("q");
+  if (initialQ){ document.getElementById("searchInput").value = initialQ; doSearch(); }
+}catch(e){}
 new MutationObserver(function(){ applyMapTheme(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-color"] });
 fetch("land.geojson").then(function(res){ return res.json(); }).then(function(j){
   landData = j;

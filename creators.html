@@ -11,13 +11,13 @@
 <meta property="og:site_name" content="歴史系ツール集">
 <meta property="og:title" content="クリエイター名鑑｜歴史人物名鑑">
 <meta property="og:description" content="この名鑑は、美術・詩歌・小説・音楽・映画・写真の6分野で作品を作ってきた人たちを、一つの名簿に並べたページである。">
-<meta property="og:url" content="https://wankodo.github.io/history/creators.html">
-<link rel="canonical" href="https://wankodo.github.io/history/creators.html">
-<meta property="og:image" content="https://wankodo.github.io/history/ogp-creators.png">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/history/creators.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/history/creators.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/history/ogp-creators.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/history/ogp-creators.png">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/history/ogp-creators.png">
 <link rel="stylesheet" href="leaflet.css">
 <style>
 /* ============================================================
@@ -588,7 +588,7 @@ document.documentElement.setAttribute("data-theme","dark");
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "url": "https://wankodo.github.io/history/creators.html",
+  "url": "https://yorozu-dougubako.github.io/history/creators.html",
   "name": "クリエイター名鑑",
   "description": "美術・詩歌・小説・音楽・映画・写真の6分野を横断するクリエイターの名鑑。",
   "applicationCategory": "EducationApplication",
@@ -596,7 +596,7 @@ document.documentElement.setAttribute("data-theme","dark");
   "inLanguage": "ja",
   "isFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
-  "isPartOf": { "@type": "WebSite", "url": "https://wankodo.github.io/history/", "name": "歴史系ツール集" }
+  "isPartOf": { "@type": "WebSite", "url": "https://yorozu-dougubako.github.io/history/", "name": "歴史系ツール集" }
 }
 </script>
 <!-- Google tag (gtag.js) -->
@@ -624,7 +624,7 @@ gtag('config', 'G-QQ4435VBMK');
 </head>
 <body>
 
-<div class="sitebar"><div class="sb-in"><a href="index.html">歴史系ツール集</a><span style="display:flex;align-items:center;gap:12px;"><a href="https://wankodo.github.io/">よろず道具箱</a><span class="sb-tool">クリエイター名鑑</span></span></div></div>
+<div class="sitebar"><div class="sb-in"><a href="index.html">歴史系ツール集</a><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><span class="sb-tool">クリエイター名鑑</span></span></div></div>
 
 <header>
 <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">
@@ -712,7 +712,7 @@ gtag('config', 'G-QQ4435VBMK');
 <footer>
 <p>著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
 <p>制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
-  <p class="pp-footer"><a class="pp-link" href="https://wankodo.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" href="https://wankodo.github.io/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+  <p class="pp-footer"><a class="pp-link" href="https://yorozu-dougubako.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" href="https://yorozu-dougubako.github.io/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
 
 <script src="creators-data-art.js"></script>
@@ -855,7 +855,28 @@ card.innerHTML =
 card.addEventListener("click", () => openDetail(a, true));
 return card;
 }
+/* ?q= ディープリンク対応：人物名などのロングテール検索の着地先。
+   URLの ?q= を検索ボックスへ入れ、検索のたびにURL・タイトル・説明文へ反映する（履歴は汚さない）。 */
+const DEFAULT_TITLE = document.title;
+const metaDesc = document.querySelector('meta[name="description"]');
+const DEFAULT_DESC = metaDesc ? metaDesc.getAttribute("content") : "";
+function syncSearchUrl(raw){
+const q = String(raw || "").trim();
+try{
+const url = new URL(location.href);
+if(q) url.searchParams.set("q", q); else url.searchParams.delete("q");
+history.replaceState(null, "", url.pathname + url.search + url.hash);
+}catch(e){}
+if(q){
+document.title = q + "｜クリエイター名鑑";
+if(metaDesc) metaDesc.setAttribute("content", "「" + q + "」の検索結果。美術・詩歌・小説・音楽・映画・写真の6分野を横断するクリエイター名鑑で、生没年・出生地・代表作などを辿れます。");
+}else{
+document.title = DEFAULT_TITLE;
+if(metaDesc) metaDesc.setAttribute("content", DEFAULT_DESC);
+}
+}
 function renderList(){
+syncSearchUrl(state.q);
 const list = filtered();
 currentList = list;
 const grid = $("#grid");
@@ -1136,7 +1157,7 @@ if(target) openDetail(target, true);
 });
 });
 if(pushHash){
-try{ history.replaceState(null, "", "#" + encodeURIComponent(a.name)); }catch(e){}
+try{ history.replaceState(null, "", location.pathname + location.search + "#" + encodeURIComponent(a.name)); }catch(e){}
 }
 selectPerson(a);
 }
@@ -1391,6 +1412,10 @@ restyleMap();
 });
 syncThemeBtn();
 
+try{
+const initialQ = new URLSearchParams(location.search).get("q");
+if(initialQ){ $("#q").value = initialQ; state.q = initialQ.trim(); }
+}catch(e){}
 initMap();
 renderList();
 openFromHash();

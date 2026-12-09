@@ -8,13 +8,13 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="歴史系ツール集">
 <meta property="og:title" content="神社神名録">
 <meta property="og:description" content="御神名・神社名で検索できる神社神名録。系譜と出典別の記述つき。">
-<meta property="og:url" content="https://wankodo.github.io/history/shrine.html">
-<link rel="canonical" href="https://wankodo.github.io/history/shrine.html">
-<meta property="og:image" content="https://wankodo.github.io/history/ogp-shrine.png?v=20261209">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/history/shrine.html">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/history/shrine.html">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/history/ogp-shrine.png?v=20261209">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wankodo.github.io/history/ogp-shrine.png?v=20261209">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/history/ogp-shrine.png?v=20261209">
 <style>
 /* ============================================================
 神社神名録専用デザイン
@@ -194,7 +194,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QQ4435VBMK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QQ4435VBMK');</script>
 </head><body>
-<div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">歴史系ツール集</a><a href="https://wankodo.github.io/">よろず道具箱</a></div></div>
+<div class="sitebar"><div class="sb-in"><a class="sb-name" href="index.html">歴史系ツール集</a><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a></div></div>
 <header>
 <button type="button" class="theme-toggle" id="themeToggle" aria-label="明度を反転する"><span class="tt-label">反転</span><span class="tt-switch"><span class="tt-knob"></span></span></button>
 <p class="kicker">Shrine &amp; Kami</p>
@@ -227,7 +227,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <p class="note">本サイトは非公式の個人ツールです。祭神・系譜などの情報は神社公式サイトや公開資料に基づく概略です。諸説があり、学術的な正確さを保証するものではありません。</p>
 <p class="credit">著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。埋め込みリンクは動作を保証できないため禁止です。プログラムの複製・転用も禁止します。｜© 2026 andy（わんこ堂）</p>
 <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p></div>
-<p class="pp-footer"><a class="pp-link" href="https://wankodo.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" href="https://wankodo.github.io/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p></footer>
+<p class="pp-footer"><a class="pp-link" href="https://yorozu-dougubako.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" href="https://yorozu-dougubako.github.io/about.html">運営者情報</a><a class="pp-link" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p></footer>
 <div class="pp-overlay" data-pp-overlay><div class="pp-dialog privacy-policy" role="dialog" aria-modal="true">
 <div class="pp-scroll"><h2>プライバシーポリシー</h2>
 <p>当サイト「歴史系ツール集」は、個人を特定する情報を収集しません。</p>
@@ -643,6 +643,7 @@ m.addTo(mapLayer);}}
 function renderShrines(resetLimit=true){
 if(resetLimit)showLimit=60;
 const q=document.getElementById("q").value.trim(), pref=prefSel.value, sys=sysSel.value;
+syncSearchUrl(q);
 const prepared=prepareQuery(q);const list=ALL_SHRINES.filter(s=>(!pref||s.pref===pref)&&(!sys||(s.system||[]).includes(sys))&&(!q||matchPrepared(s._hay,prepared)));
 lastList=list;
 document.getElementById("info").textContent="収録 "+ALL_SHRINES.length.toLocaleString()+" 社／神様 "+KAMI_NAMES.size.toLocaleString()+" 柱・人　表示中 "+list.length.toLocaleString()+" 社";
@@ -974,6 +975,21 @@ document.getElementById("q").value=el.dataset.shrine;prefSel.value="";sysSel.val
 document.getElementById("shrines").scrollIntoView({behavior:"smooth"});});}
 function bindKami(){document.querySelectorAll("[data-kami]").forEach(el=>{el.onclick=()=>{renderProfile(el.dataset.kami);
 if(window.innerWidth<=760)document.getElementById("profile").scrollIntoView({behavior:"smooth"});};});}
+/* ?q= ディープリンク対応：神社名・御神名のロングテール検索の着地先。
+   URLの ?q= を検索ボックスへ入れ、検索のたびにURL・タイトル・説明文へ反映する（履歴は汚さない）。 */
+const DEFAULT_TITLE=document.title;
+const metaDesc=document.querySelector('meta[name="description"]');
+const DEFAULT_DESC=metaDesc?metaDesc.getAttribute("content"):"";
+function syncSearchUrl(q){
+try{const url=new URL(location.href);
+if(q)url.searchParams.set("q",q);else url.searchParams.delete("q");
+history.replaceState(null,"",url.pathname+url.search+url.hash);}catch(e){}
+if(q){document.title=q+"｜神社神名録";
+if(metaDesc)metaDesc.setAttribute("content","「"+q+"」の検索結果。全国91,876社の神社と5,084柱・人の神様を収録した神社神名録で、祭神・御神名・関係する神社を辿れます。");}
+else{document.title=DEFAULT_TITLE;
+if(metaDesc)metaDesc.setAttribute("content",DEFAULT_DESC);}}
+try{const initialQ=new URLSearchParams(location.search).get("q");
+if(initialQ)document.getElementById("q").value=initialQ;}catch(e){}
 let debounce=null;
 document.getElementById("q").addEventListener("input",()=>{clearTimeout(debounce);debounce=setTimeout(()=>renderShrines(),120);});
 prefSel.addEventListener("change",()=>renderShrines());
