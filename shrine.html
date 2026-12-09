@@ -83,6 +83,12 @@ html[data-theme="dark"] .tt-switch{border-color:var(--ink)}
 .collection-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);font-weight:600}
 .collection-btn:focus-visible,.visited-toggle:focus-within{outline:2px solid var(--accent);outline-offset:3px}
 .visited-count{display:block;margin-top:6px;font-size:11.5px;letter-spacing:.18em;color:var(--ink-faint)}
+.collection-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.collection-actions .chip{font-size:11px;padding:4px 10px}
+.collection-status{display:block;margin-top:6px;font-size:11px;line-height:1.7;color:var(--ink-faint);max-width:340px}
+.collection-guide{margin-top:8px;font-size:11px;line-height:1.8;color:var(--ink-soft);text-align:left;max-width:340px}
+.collection-guide summary{cursor:pointer;text-align:center;color:var(--accent);letter-spacing:.12em}
+.collection-guide p{margin:6px 0 0}
 .visited-row{position:relative;z-index:1;text-align:center;margin:-4px 0 14px}
 .visited-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:12.5px;letter-spacing:.14em;color:var(--ink-soft);cursor:pointer;background:var(--paper)}
 .visited-toggle:hover{color:var(--accent);border-color:var(--accent)}
@@ -238,7 +244,17 @@ document.documentElement.setAttribute("data-theme","dark");
 <div class="ctl"><label for="q">検索</label><input id="q" type="search" placeholder="御神名・神社名・地名（例：スサノオ、出雲、京都）" aria-label="検索"></div>
 <div class="ctl"><label for="pref">都道府県・海外</label><select id="pref" aria-label="都道府県で絞る"><option value="">すべての地域</option></select></div>
 <div class="ctl"><label for="system">系統</label><select id="system" aria-label="系統で絞る"><option value="">すべての系統</option></select></div>
-<div class="ctl collection-ctl"><label id="collectionLabel">参拝コレクション</label><button type="button" class="chip collection-btn" id="visitedOnlyBtn" aria-pressed="false" aria-describedby="visitedCount">行った神社だけ</button><span class="visited-count" id="visitedCount">0社参拝済み</span></div>
+<div class="ctl collection-ctl"><label id="collectionLabel">参拝コレクション</label><button type="button" class="chip collection-btn" id="visitedOnlyBtn" aria-pressed="false" aria-describedby="visitedCount">行った神社だけ</button><span class="visited-count" id="visitedCount">0社参拝済み</span>
+<div class="collection-actions" aria-label="参拝コレクションの書き出しと読み込み">
+<button type="button" class="chip" id="exportCsvBtn">CSVで書き出す</button>
+<button type="button" class="chip" id="exportJsonBtn">JSONで書き出す</button>
+<button type="button" class="chip" id="exportKmlBtn">KMLで書き出す</button>
+<button type="button" class="chip" id="importCollectionBtn">読み込む</button>
+<input type="file" id="importCollectionFile" accept=".csv,.json,.kml,text/csv,application/json,application/vnd.google-earth.kml+xml" hidden>
+</div>
+<span class="collection-status" id="collectionStatus" role="status" aria-live="polite"></span>
+<details class="collection-guide"><summary>Googleマイマップへの取り込み方</summary>
+<p>CSVかKMLで書き出したファイルを、Googleマイマップで「新しい地図を作成」→「インポート」から読み込んでください。CSVでは位置の列に「緯度・経度」（座標が無い神社は「住所」）、タイトルの列に「神社名」を選ぶと、参拝済みの神社が地図に並びます。読み込み（復元）は今のコレクションに合体し、既存のチェックは消えません。</p></details></div>
 </div>
 <div id="kamiResults"></div>
 <div id="map" aria-label="神社の世界地図"></div>
@@ -253,7 +269,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <div class="ctl" style="text-align:center;margin-top:18px"><label for="toolQ">道具を検索</label><input id="toolQ" type="search" placeholder="道具名・読み（例：おおぬさ、玉串、すず）" aria-label="道具を検索" style="font-family:var(--serif);font-size:16px;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--ink);padding:4px 2px 6px;width:min(400px,80vw);outline:none"></div>
 <div class="tools-grid" id="toolsGrid"></div></section>
 <section class="card about"><h2>この名録について</h2>
-<p>祭神は各神社の公式サイト・自治体等の紹介文・由緒の表記を優先し、延喜式神名帳・風土記等の史料、境内社・摂末社の祭神、合祀神、御霊・祖神、地方の氏神・産土神・地主神、歴史上の人物や地域功労者が神として祀られている例も収録しています。書籍や古典に名前が無い神でも、神社の紹介文から拾える範囲は入れています。紹介文に無い神名・系譜・神格は推測で作らず、名前が確認できないものは「祭神名不明」「地主神と伝わる」等の形で未確認として記録しています。比売神・姫神・比咩神・媛神等は、そのエリアの女性神という意味合いが強いため原則として神社・土地ごとに別の神として扱い、系列（総本社・分社・勧請元等）と、誰とセットで祀られているかが同じで同じ神と判断できる場合だけ、根拠を明記してまとめています。稲荷神社の祭神は宇迦之御魂神系・大宜都比売神系・保食神系・大歳神系等に分かれるため、「稲荷神」「稲荷大神」とだけある場合は一律に宇迦之御魂神へ寄せず、紹介文・由緒・相殿のセット・系列で確認できた系統だけを記録し、確認できないものは系統未確認として残しています。オオナムチ系（大己貴命・大国主命・大物主神・大穴牟遅神等）も、古い土地神を後からオオナムチとして祀っている可能性や、年中行事・祭礼・神事・由緒・ご神徳の特色が本来のオオナムチから離れている柱は、神社名・地名と特色の根拠を付けて別の神として扱っています。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。秀真伝（ホツマツタエ）・旧事本紀（クジホンキ、先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。竹内文書は昭和初期に公開された文書群で、原文まるごとはネットで無料公開されていないため、ここでは公開資料で確認できた範囲だけを収録しています。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。追加収録分は、OpenStreetMap（© OpenStreetMap contributors、ODbL 1.0）、Overture Maps Places（CDLA Permissive 2.0・Apache 2.0・CC0等の混在）、国税庁法人番号公表サイト（国税庁）の全件ダウンロードデータを加工して作成した静的データです。国税庁データは公共データ利用規約（第1.0版）に基づき、出典を明記して加工・編集しています。祭神の一部は、日本語版Wikipediaのダンプ（CC BY-SA）から事実項目だけを抽出し、出典リンクを付けています。各神社カードの「御由緒（要約）」「紹介（要約）」は、出典で確認できた由緒・歴史・沿革・概要等の記述を要約して折りたたみ表示したもので（Wikipediaは先頭部分の抽出、神社庁公式・各神社公式サイトは事実の短い要約）、出典に無い内容は推測で作っていません。付け先は座標・住所・市区町村・町名・祭神で確実に一致した神社だけに限っています。由緒が確認できない神社は欄自体を表示しません。御祭神は、島根・岐阜・愛媛に加え、石川・静岡・滋賀・鳥取・岡山・佐賀・長崎・香川・兵庫の各県神社庁公式一覧・個別ページと、Wikipedia都道府県別神社一覧でも補っています（各カードに祭神出典を表示）。追加収録分の祭神は、出典で確認できたものだけを表示し、確認できないものは「祭神：未確認」としています。系統は、祭神・神社名・由緒など確認できる範囲で付け、確認できない神社は「系統：不明」と表示しています。海外の神社も現存確認できる範囲で収録しています。神社の写真と神様の絵は、Wikimedia Commons等でパブリックドメイン・CC0・CC BY・CC BY-SA等のライセンスが明示されたものだけを使い、各画像の下に出典とライセンスを表記しています。権利確認が取れないものは載せていません。初詣参拝者数は年間参拝者数ではなく、正月三が日等の人出です。出どころは、警察庁「新年の人出と年末年始の登山者に対する警察措置について」（2009年1月発表、主催者調べ。全国集計はこの年が最後で以後は発表されていません）の転載、各神社・自治体・神社本庁・県公式観光サイトの公表値、報道機関による発表報道（見込みは「見込み」と明記）、まっぷるウェブ2027年版の例年の人出（出典を明記）で、集計年と期間を各カードに明記しています。「公表データ」欄には、年間参拝者数・観光入込客数（自治体統計。参拝者数とは集計条件が異なる場合はその旨を明記）、境内・神域面積、創建、例祭、文化財・世界遺産指定、旧社格など、出典で確認できた事実を集計条件と出典付きで載せています。社格・例祭・創建・本殿様式・神体・別名は日本語Wikipedia各記事のinfobox事実項目（CC BY-SA）から短い事実だけを抽出したもので、創建には伝承を含む場合があります。いずれも他者の文章を転載せず、数字・年・期間などの事実のみを記載しています。公表値が確認できない神社は欄自体を表示せず、推測の数字は入れていません。</p><p>参拝コレクションの「行った」チェックは、このブラウザのlocalStorageにだけ保存されます。アカウント登録は不要で、サーバーへ送信されません。ブラウザのサイトデータを消すと、コレクションも消えます。</p></section>
+<p>祭神は各神社の公式サイト・自治体等の紹介文・由緒の表記を優先し、延喜式神名帳・風土記等の史料、境内社・摂末社の祭神、合祀神、御霊・祖神、地方の氏神・産土神・地主神、歴史上の人物や地域功労者が神として祀られている例も収録しています。書籍や古典に名前が無い神でも、神社の紹介文から拾える範囲は入れています。紹介文に無い神名・系譜・神格は推測で作らず、名前が確認できないものは「祭神名不明」「地主神と伝わる」等の形で未確認として記録しています。比売神・姫神・比咩神・媛神等は、そのエリアの女性神という意味合いが強いため原則として神社・土地ごとに別の神として扱い、系列（総本社・分社・勧請元等）と、誰とセットで祀られているかが同じで同じ神と判断できる場合だけ、根拠を明記してまとめています。稲荷神社の祭神は宇迦之御魂神系・大宜都比売神系・保食神系・大歳神系等に分かれるため、「稲荷神」「稲荷大神」とだけある場合は一律に宇迦之御魂神へ寄せず、紹介文・由緒・相殿のセット・系列で確認できた系統だけを記録し、確認できないものは系統未確認として残しています。オオナムチ系（大己貴命・大国主命・大物主神・大穴牟遅神等）も、古い土地神を後からオオナムチとして祀っている可能性や、年中行事・祭礼・神事・由緒・ご神徳の特色が本来のオオナムチから離れている柱は、神社名・地名と特色の根拠を付けて別の神として扱っています。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。秀真伝（ホツマツタエ）・旧事本紀（クジホンキ、先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。竹内文書は昭和初期に公開された文書群で、原文まるごとはネットで無料公開されていないため、ここでは公開資料で確認できた範囲だけを収録しています。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。追加収録分は、OpenStreetMap（© OpenStreetMap contributors、ODbL 1.0）、Overture Maps Places（CDLA Permissive 2.0・Apache 2.0・CC0等の混在）、国税庁法人番号公表サイト（国税庁）の全件ダウンロードデータを加工して作成した静的データです。国税庁データは公共データ利用規約（第1.0版）に基づき、出典を明記して加工・編集しています。祭神の一部は、日本語版Wikipediaのダンプ（CC BY-SA）から事実項目だけを抽出し、出典リンクを付けています。各神社カードの「御由緒（要約）」「紹介（要約）」は、出典で確認できた由緒・歴史・沿革・概要等の記述を要約して折りたたみ表示したもので（Wikipediaは先頭部分の抽出、神社庁公式・各神社公式サイトは事実の短い要約）、出典に無い内容は推測で作っていません。付け先は座標・住所・市区町村・町名・祭神で確実に一致した神社だけに限っています。由緒が確認できない神社は欄自体を表示しません。御祭神は、島根・岐阜・愛媛に加え、石川・静岡・滋賀・鳥取・岡山・佐賀・長崎・香川・兵庫の各県神社庁公式一覧・個別ページと、Wikipedia都道府県別神社一覧でも補っています（各カードに祭神出典を表示）。追加収録分の祭神は、出典で確認できたものだけを表示し、確認できないものは「祭神：未確認」としています。系統は、祭神・神社名・由緒など確認できる範囲で付け、確認できない神社は「系統：不明」と表示しています。海外の神社も現存確認できる範囲で収録しています。神社の写真と神様の絵は、Wikimedia Commons等でパブリックドメイン・CC0・CC BY・CC BY-SA等のライセンスが明示されたものだけを使い、各画像の下に出典とライセンスを表記しています。権利確認が取れないものは載せていません。初詣参拝者数は年間参拝者数ではなく、正月三が日等の人出です。出どころは、警察庁「新年の人出と年末年始の登山者に対する警察措置について」（2009年1月発表、主催者調べ。全国集計はこの年が最後で以後は発表されていません）の転載、各神社・自治体・神社本庁・県公式観光サイトの公表値、報道機関による発表報道（見込みは「見込み」と明記）、まっぷるウェブ2027年版の例年の人出（出典を明記）で、集計年と期間を各カードに明記しています。「公表データ」欄には、年間参拝者数・観光入込客数（自治体統計。参拝者数とは集計条件が異なる場合はその旨を明記）、境内・神域面積、創建、例祭、文化財・世界遺産指定、旧社格など、出典で確認できた事実を集計条件と出典付きで載せています。社格・例祭・創建・本殿様式・神体・別名は日本語Wikipedia各記事のinfobox事実項目（CC BY-SA）から短い事実だけを抽出したもので、創建には伝承を含む場合があります。いずれも他者の文章を転載せず、数字・年・期間などの事実のみを記載しています。公表値が確認できない神社は欄自体を表示せず、推測の数字は入れていません。</p><p>参拝コレクションの「行った」チェックは、このブラウザのlocalStorageにだけ保存されます。アカウント登録は不要で、サーバーへ送信されません。ブラウザのサイトデータを消すと、コレクションも消えます。CSV・JSON・KMLで書き出して保存でき、書き出したファイルを読み込むと今のコレクションに合体して復元できます（既存のチェックは消えません）。CSVとKMLはGoogleマイマップへの取り込みにも使えます。</p></section>
 </main>
 <footer><div class="wrap">
 <p class="note">本サイトは非公式の個人ツールです。祭神・系譜などの情報は神社公式サイトや公開資料に基づく概略です。諸説があり、学術的な正確さを保証するものではありません。</p>
@@ -1207,6 +1223,138 @@ prefSel.addEventListener("change",()=>renderShrines());
 sysSel.addEventListener("change",()=>renderShrines());
 const visitedOnlyBtn=document.getElementById("visitedOnlyBtn");
 if(visitedOnlyBtn)visitedOnlyBtn.addEventListener("click",()=>{visitedOnly=!visitedOnly;updateVisitedUI();renderShrines();});
+
+/* 参拝コレクションの書き出し（CSV・JSON・KML）と読み込み（合体のみ・既存は消さない）。
+   すべてブラウザ内で完結し、外部へ送信しない。 */
+function collectionStatus(msg){const el=document.getElementById("collectionStatus");if(el)el.textContent=msg;}
+function visitedShrines(){return ALL_SHRINES.filter(isVisited);}
+function fullAddress(sh){
+ const parts=[sh.pref||"",sh.city||"",sh.address||""].map(x=>String(x).trim()).filter(Boolean);
+ let out="";
+ parts.forEach(p=>{if(!out.includes(p))out+=p;});
+ return out;}
+function collectionRecord(sh){return {
+ visitedKey:sh._visitedKey,
+ shrine:sh.shrine||"",kana:sh.kana?hira(sh.kana):"",
+ pref:sh.pref||"",city:sh.city||"",address:fullAddress(sh),
+ lat:Number.isFinite(sh.lat)?sh.lat:"",lon:Number.isFinite(sh.lon)?sh.lon:"",
+ kami:(sh.kami||[]).join("・"),system:(sh.system||[]).join("・"),
+ source:sh.source||""};}
+function downloadCollection(filename,content,type){
+ const blob=new Blob([content],{type:type+";charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportStamp(){const d=new Date(),p=n=>String(n).padStart(2,"0");
+ return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes());}
+function csvCell(v){const s=String(v??"");return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function exportCollection(format){
+ const list=visitedShrines();
+ if(!list.length){collectionStatus("まだ参拝済みの神社がありません。神社カードの「行った」にチェックを付けてから書き出してください。");return;}
+ const records=list.map(collectionRecord),stamp=exportStamp();
+ if(format==="json"){
+  downloadCollection("shrine-collection-"+stamp+".json",
+   JSON.stringify({format:"shrine-shinmeiroku-collection",version:1,exportedAt:new Date().toISOString(),count:records.length,shrines:records},null,2),
+   "application/json");
+ }else if(format==="kml"){
+  const placemarks=records.map(r=>{
+   const desc=["地域："+[r.pref,r.city].filter(Boolean).join(" "),"住所："+r.address,
+    r.kami?"祭神："+r.kami:"",r.system?"系統："+r.system:""].filter(Boolean).join("\n");
+   const point=(r.lat!==""&&r.lon!=="")?"<Point><coordinates>"+r.lon+","+r.lat+",0</coordinates></Point>":"";
+   return "<Placemark><name>"+esc(r.shrine)+"</name><description>"+esc(desc)+"</description>"
+    +(r.address?"<address>"+esc(r.address)+"</address>":"")
+    +"<ExtendedData><Data name=\"visitedKey\"><value>"+esc(r.visitedKey)+"</value></Data>"
+    +"<Data name=\"祭神\"><value>"+esc(r.kami)+"</value></Data>"
+    +"<Data name=\"系統\"><value>"+esc(r.system)+"</value></Data></ExtendedData>"+point+"</Placemark>";}).join("\n");
+  downloadCollection("shrine-collection-"+stamp+".kml",
+   '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>参拝コレクション（神社神名録）</name>\n'+placemarks+"\n</Document></kml>",
+   "application/vnd.google-earth.kml+xml");
+ }else{
+  const head=["神社名","読み","都道府県","市区町村","住所","緯度","経度","祭神","系統","出典","visitedKey"];
+  const rows=records.map(r=>[r.shrine,r.kana,r.pref,r.city,r.address,r.lat,r.lon,r.kami,r.system,r.source,r.visitedKey].map(csvCell).join(","));
+  downloadCollection("shrine-collection-"+stamp+".csv","\uFEFF"+[head.map(csvCell).join(",")].concat(rows).join("\r\n"),"text/csv");
+ }
+ collectionStatus(list.length.toLocaleString()+"社分を"+format.toUpperCase()+"で書き出しました。");}
+function parseCsv(text){
+ const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else quoted=false;}else cell+=c;}
+  else if(c==='"')quoted=true;
+  else if(c===","){row.push(cell);cell="";}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);rows.push(row);row=[];cell="";}
+  else cell+=c;}
+ if(cell!==""||row.length){row.push(cell);rows.push(row);}
+ return rows.filter(r=>r.some(x=>String(x).trim()!==""));}
+function importRecordsFromText(text,filename){
+ const lower=String(filename||"").toLowerCase(),trimmed=text.replace(/^\uFEFF/,"").trim();
+ if(lower.endsWith(".kml")||trimmed.startsWith("<")){
+  const doc=new DOMParser().parseFromString(text,"application/xml");
+  return [...doc.getElementsByTagName("Placemark")].map(pm=>{
+   const get=tag=>pm.getElementsByTagName(tag)[0]?.textContent?.trim()||"";
+   let key="";[...pm.getElementsByTagName("Data")].forEach(d=>{
+    if(d.getAttribute("name")==="visitedKey")key=d.getElementsByTagName("value")[0]?.textContent?.trim()||"";});
+   const coord=get("coordinates").split(",").map(Number);
+   return {visitedKey:key,shrine:get("name"),address:get("address"),
+    lon:Number.isFinite(coord[0])?coord[0]:"",lat:Number.isFinite(coord[1])?coord[1]:""};});
+ }
+ if(lower.endsWith(".json")||trimmed.startsWith("{")||trimmed.startsWith("[")){
+  const data=JSON.parse(trimmed);
+  if(Array.isArray(data))return data.map(x=>typeof x==="string"?{visitedKey:x}:x);
+  if(Array.isArray(data.shrines))return data.shrines;
+  if(Array.isArray(data.visitedKeys))return data.visitedKeys.map(x=>({visitedKey:x}));
+  if(Array.isArray(data.keys))return data.keys.map(x=>({visitedKey:x}));
+  throw new Error("JSONの形が違います");
+ }
+ const rows=parseCsv(trimmed);if(rows.length<2)return [];
+ const head=rows[0].map(h=>String(h).trim());
+ const col=names=>head.findIndex(h=>names.includes(h));
+ const idx={key:col(["visitedKey","key","キー"]),shrine:col(["神社名","shrine","name","名前"]),
+  pref:col(["都道府県","pref"]),city:col(["市区町村","city"]),address:col(["住所","address"]),
+  lat:col(["緯度","lat","latitude"]),lon:col(["経度","lon","lng","longitude"])};
+ return rows.slice(1).map(r=>({visitedKey:idx.key>=0?r[idx.key]:"",shrine:idx.shrine>=0?r[idx.shrine]:"",
+  pref:idx.pref>=0?r[idx.pref]:"",city:idx.city>=0?r[idx.city]:"",address:idx.address>=0?r[idx.address]:"",
+  lat:idx.lat>=0?r[idx.lat]:"",lon:idx.lon>=0?r[idx.lon]:""}));}
+function matchImportRecord(rec){
+ if(!rec||typeof rec!=="object")return null;
+ const key=String(rec.visitedKey||rec.key||"").trim();
+ if(key){const hit=ALL_SHRINES.find(sh=>sh._visitedKey===key);if(hit)return hit;}
+ const name=String(rec.shrine||rec.name||"").trim();if(!name)return null;
+ let cands=ALL_SHRINES.filter(sh=>sh.shrine===name);
+ const pref=String(rec.pref||"").trim(),city=String(rec.city||"").trim(),
+       address=String(rec.address||"").trim();
+ if(pref)cands=cands.filter(sh=>sh.pref===pref);
+ if(city)cands=cands.filter(sh=>sh.city===city);
+ if(cands.length===1)return cands[0];
+ if(address){const cc=cands.filter(sh=>fullAddress(sh)===address||String(sh.address||"")===address);
+  if(cc.length===1)return cc[0];}
+ const lat=Number(rec.lat),lon=Number(rec.lon);
+ if(Number.isFinite(lat)&&Number.isFinite(lon)&&(rec.lat!==""&&rec.lon!=="")){
+  const cc=cands.filter(sh=>Number.isFinite(sh.lat)&&Number.isFinite(sh.lon)
+   &&Math.abs(sh.lat-lat)<0.00001&&Math.abs(sh.lon-lon)<0.00001);
+  if(cc.length===1)return cc[0];}
+ return null;}
+async function importCollectionFile(file){
+ try{
+  const records=importRecordsFromText(await file.text(),file.name);
+  let added=0,already=0,skipped=0;
+  records.forEach(rec=>{const sh=matchImportRecord(rec);
+   if(!sh){skipped++;return;}
+   if(visitedSet.has(sh._visitedKey))already++;
+   else{visitedSet.add(sh._visitedKey);added++;}});
+  saveVisited();updateVisitedUI();renderShrines(false);
+  collectionStatus("読み込みました：新しく"+added.toLocaleString()+"社を追加、既にあった分"+already.toLocaleString()
+   +"社、特定できず飛ばした分"+skipped.toLocaleString()+"件。今のコレクションは"+visitedCount().toLocaleString()+"社です。");
+ }catch(e){collectionStatus("読み込めませんでした。神社神名録で書き出したCSV・JSON・KMLファイルを選んでください。");}}
+[["exportCsvBtn","csv"],["exportJsonBtn","json"],["exportKmlBtn","kml"]].forEach(([id,format])=>{
+ const btn=document.getElementById(id);
+ if(btn)btn.addEventListener("click",()=>exportCollection(format));});
+const importBtn=document.getElementById("importCollectionBtn"),
+      importFile=document.getElementById("importCollectionFile");
+if(importBtn&&importFile){
+ importBtn.addEventListener("click",()=>importFile.click());
+ importFile.addEventListener("change",()=>{const f=importFile.files&&importFile.files[0];
+  if(f)importCollectionFile(f);importFile.value="";});}
+
 renderShrines();renderProfile("天照大御神");
 </script>
 <script>
