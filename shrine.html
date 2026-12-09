@@ -890,8 +890,11 @@ function yuishoHTML(sh){
 }
 /* 検索・絞り込みなしの初期表示は、神社名の読みの五十音順。
    読みが確認できない神社は後ろにまとめ、名前の文字コード順にする。
-   同名の神社が並ぶ場合は、都市部（政令指定都市20市と東京）に近い順。
-   座標が無い神社は同名の中で後ろにまとめる。並びは起動時に一度だけ作る。 */
+   同名の神社が並ぶ場合は、有名な順。推測の人気度は作らず、既存データで
+   確認できる材料だけを使う：初詣・年間の参拝者数等の公表値、公式収録か
+   どうか、写真・公表データ・社格・御由緒・祭神等の情報量。
+   同点の場合は都市部（政令指定都市20市と東京）に近い順で、座標が無い
+   神社は同名の中で後ろにまとめる。並びは起動時に一度だけ作る。 */
 const URBAN_CENTERS=[/* 政令指定都市20市＋東京（新宿）の中心座標 */
 [43.0621,141.3544],[38.2682,140.8694],[35.8617,139.6455],[35.6074,140.1065],
 [35.6938,139.7034],[35.4437,139.6380],[35.5308,139.7030],[35.5713,139.3735],
@@ -925,12 +928,62 @@ function gojuonKey(sh){
   if(c==="ー"){out+=KANA_VOWEL[out.slice(-1)]||"ー";continue;}
   out+=SMALL_KANA[c]||c;
  }
+ /* 並び替え用だけの正規化：神社の読みの表記揺れ（じんしゃ／接尾辞なし）で
+    同名の神社が割れないようにする。表示する読みは変えない。 */
+ if(sh.shrine.endsWith("神社")){
+  out=out.replace(/じんしや/g,"じんじや");
+  if(!out.includes("じん")&&!out.endsWith("やしろ")){
+   if(out.endsWith("しや"))out=out.slice(0,-2)+"じんじや";
+   else if(out.endsWith("ぐう"))out=out.slice(0,-2)+"じんじや";
+   else out+="じんじや";
+  }
+ }
  return out;}
+/* 有名さの目安（同名の中だけの並び替え用）。公表値・収録形態・情報量のみ。 */
+function visitorCount(text){
+ let best=0;
+ const t=String(text||"").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
+ for(const m of t.matchAll(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*(万人|万|千人|千|人)/g)){
+  const n=parseFloat(m[1].replace(/,/g,""));
+  if(!Number.isFinite(n))continue;
+  const v=n*(m[2].startsWith("万")?10000:m[2].startsWith("千")?1000:1);
+  if(v>best)best=v;
+ }
+ return best;}
+function shrineRankScore(sh){
+ const rank=(sh.wikiFacts&&sh.wikiFacts["社格"])||"";
+ if(!rank)return 0;
+ const table=[["官幣大社",150],["国幣大社",150],["勅祭社",140],["別表神社",120],
+  ["官幣中社",110],["国幣中社",110],["一宮",100],["官幣小社",90],["国幣小社",90],
+  ["名神大",80],["総社",70],["二宮",70],["式内社",60],["三宮",60],
+  ["府社",50],["県社",50],["郷社",40],["村社",20]];
+ let best=0;
+ for(const [word,score] of table)if(rank.includes(word)&&score>best)best=score;
+ return best;}
+function fameScore(sh){
+ if(sh._fameScore!==undefined)return sh._fameScore;
+ let visitors=visitorCount(sh.hatsumode);
+ (sh.publicData||[]).forEach(x=>{
+  if(/参拝者数|入込/.test(x.label||""))visitors=Math.max(visitors,visitorCount(x.text));});
+ let score=visitors>0?Math.log10(visitors)*120:0;
+ if(!sh.extra)score+=250;                 /* 公式収録（公式サイト等で確認した社） */
+ if(shrineImage(sh))score+=120;           /* 写真が付いている社 */
+ if(sh.publicData&&sh.publicData.length)score+=80+Math.min(sh.publicData.length,5)*10;
+ if(sh.wikiFacts)score+=100+Object.keys(sh.wikiFacts).length*10+shrineRankScore(sh);
+ if(sh.yuisho)score+=60+Math.min(sh.yuisho.length,600)/10+(sh.yuishoPrio||0)*10;
+ if(sh.kami&&sh.kami.length)score+=40+Math.min(sh.kami.length,5)*8;
+ score+=Math.min((sh.kamiSources||[]).length,3)*20;
+ score+=Math.min((sh.detailSources||[]).length,3)*20;
+ if(sh.note)score+=Math.min(sh.note.length,300)/15;
+ if(sh.system&&sh.system.length)score+=10;
+ return sh._fameScore=score;}
 const GOJUON_SHRINES=ALL_SHRINES.map((sh,i)=>({sh,i,key:gojuonKey(sh)})).sort((a,b)=>{
  if(!a.key||!b.key){if(a.key!==b.key)return a.key?-1:1;}
  else if(a.key!==b.key)return a.key<b.key?-1:1;
- /* 同じ読みでは名前順にまとめ、同名の中では都市部に近い順（座標なしは後ろ） */
+ /* 同じ読みでは名前順にまとめ、同名の中では有名な順（同点は都市部に近い順） */
  if(a.sh.shrine!==b.sh.shrine)return a.sh.shrine<b.sh.shrine?-1:1;
+ const fa=fameScore(a.sh),fb=fameScore(b.sh);
+ if(fa!==fb)return fb-fa;
  const da=urbanDist(a.sh),db=urbanDist(b.sh);
  if(da!==db)return da<db?-1:1;
  const la=(a.sh.pref||"")+" "+(a.sh.city||"")+" "+(a.sh.address||"");
