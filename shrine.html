@@ -447,6 +447,10 @@ function figHTML(im,alt){if(!im)return "";
 return '<figure class="fig"><img src="'+esc(im.src)+'" alt="'+esc(alt)+'" loading="lazy">'
 +'<figcaption>'+(im.artist?esc(im.artist)+' ／ ':'')
 +'<a href="'+esc(im.url)+'" target="_blank" rel="noopener">'+esc(im.license)+'（Wikimedia Commons）</a></figcaption></figure>';}
+/* 神社写真は公式収録（DATA.shrines）の特定の1社向け。名前だけで照合すると
+   同名の追加収録（例：群馬県の八坂神社）に京都の八坂神社の写真が出るため、
+   追加収録（extra）には出さない。追加収録へ写真を付ける場合は所在地まで含めて照合すること。 */
+function shrineImage(sh){if(!sh||sh.extra)return null;return IMG.shrines[sh.shrine]||null;}
 /* 追加収録（静的データファイル）を取り込む */
 
 /* 地域表記の統一（英語・ローマ字・接尾辞なしを日本語表記へ寄せる。元の表記は検索用に残す） */
@@ -925,7 +929,7 @@ else kbox.innerHTML="";
 const shown=list.slice(0,showLimit);
 document.getElementById("shrines").innerHTML=shown.length?shown.map(sh=>
 '<div class="card'+(isVisited(sh)?' visited':'')+'"><h2>'+esc(sh.shrine)+kanaSpan(sh.kana)+"</h2>"+'<div class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+(sh.address?" "+esc(sh.address):"")+'</div>'
-+visitedHTML(sh)+systemHTML(sh)+figHTML(IMG.shrines[sh.shrine],sh.shrine)+'<div>'+
++visitedHTML(sh)+systemHTML(sh)+figHTML(shrineImage(sh),sh.shrine)+'<div>'+
 ((sh.kami&&sh.kami.length)?sh.kami.map((k,i)=>'<span class="kami" data-kami="'+esc((sh.kamiCanon||[])[i]||k)+'" title="'+esc((sh.kamiCanon||[])[i]||k)+'">'+esc(k)+'</span>').join(""):'<span class="loc">祭神：未確認</span>')+
 '</div>'+hatsumodeHTML(sh)+publicDataHTML(sh)+yuishoHTML(sh)
 +sourceHTML(sh)+'</div>').join("")
