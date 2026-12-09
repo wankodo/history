@@ -855,11 +855,63 @@ function yuishoHTML(sh){
  }
  return out;
 }
+/* 検索・絞り込みなしの初期表示は、神社名の読みの五十音順。
+   読みが確認できない神社は後ろにまとめ、名前の文字コード順にする。
+   同名の神社が並ぶ場合は、都市部（政令指定都市20市と東京）に近い順。
+   座標が無い神社は同名の中で後ろにまとめる。並びは起動時に一度だけ作る。 */
+const URBAN_CENTERS=[/* 政令指定都市20市＋東京（新宿）の中心座標 */
+[43.0621,141.3544],[38.2682,140.8694],[35.8617,139.6455],[35.6074,140.1065],
+[35.6938,139.7034],[35.4437,139.6380],[35.5308,139.7030],[35.5713,139.3735],
+[37.9161,139.0364],[34.9756,138.3828],[34.7108,137.7261],[35.1815,136.9066],
+[35.0116,135.7681],[34.6937,135.5023],[34.5733,135.4830],[34.6901,135.1956],
+[34.6551,133.9195],[34.3853,132.4553],[33.8834,130.8752],[33.5902,130.4017],
+[32.8032,130.7079]];
+function urbanDist(sh){
+ if(sh._urbanDist!==undefined)return sh._urbanDist;
+ if(!Number.isFinite(sh.lat)||!Number.isFinite(sh.lon))return sh._urbanDist=Infinity;
+ const rad=Math.PI/180;let best=Infinity;
+ for(const c of URBAN_CENTERS){
+  const dLa=(sh.lat-c[0])*rad,dLo=(sh.lon-c[1])*rad;
+  const h=Math.sin(dLa/2)**2+Math.cos(sh.lat*rad)*Math.cos(c[0]*rad)*Math.sin(dLo/2)**2;
+  const d=12742*Math.asin(Math.sqrt(h));
+  if(d<best)best=d;
+ }
+ return sh._urbanDist=best;}
+const SMALL_KANA={"ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","っ":"つ","ゃ":"や","ゅ":"ゆ","ょ":"よ","ゎ":"わ","ゕ":"か","ゖ":"け","ゔ":"う"};
+const KANA_VOWEL={};
+[["あかさたなはまやらわがざだばぱ","あ"],["いきしちにひみりゐぎじぢびぴ","い"],
+ ["うくすつぬふむゆるぐずづぶぷ","う"],["えけせてねへめれゑげぜでべぺ","え"],
+ ["おこそとのほもよろをごぞどぼぽ","お"]].forEach(([row,v])=>{[...row].forEach(c=>{KANA_VOWEL[c]=v;});});
+function gojuonKey(sh){
+ let r=sh.kana||"";
+ if(!r&&/^[ぁ-んァ-ヶー・\s]+$/.test(sh.shrine))r=sh.shrine;
+ r=hira(String(r).split(/[\/／（(]/)[0]).replace(/[\s　・]/g,"");
+ if(!r)return "";
+ let out="";
+ for(const c of r){
+  if(c==="ー"){out+=KANA_VOWEL[out.slice(-1)]||"ー";continue;}
+  out+=SMALL_KANA[c]||c;
+ }
+ return out;}
+const GOJUON_SHRINES=ALL_SHRINES.map((sh,i)=>({sh,i,key:gojuonKey(sh)})).sort((a,b)=>{
+ if(!a.key||!b.key){if(a.key!==b.key)return a.key?-1:1;}
+ else if(a.key!==b.key)return a.key<b.key?-1:1;
+ /* 同じ読みでは名前順にまとめ、同名の中では都市部に近い順（座標なしは後ろ） */
+ if(a.sh.shrine!==b.sh.shrine)return a.sh.shrine<b.sh.shrine?-1:1;
+ const da=urbanDist(a.sh),db=urbanDist(b.sh);
+ if(da!==db)return da<db?-1:1;
+ const la=(a.sh.pref||"")+" "+(a.sh.city||"")+" "+(a.sh.address||"");
+ const lb=(b.sh.pref||"")+" "+(b.sh.city||"")+" "+(b.sh.address||"");
+ if(la!==lb)return la<lb?-1:1;
+ return a.i-b.i;
+}).map(x=>x.sh);
 function renderShrines(resetLimit=true){
 if(resetLimit)showLimit=60;
 const q=document.getElementById("q").value.trim(), pref=prefSel.value, sys=sysSel.value;
 syncSearchUrl(q);
-const prepared=prepareQuery(q);const list=ALL_SHRINES.filter(s=>(!pref||s.pref===pref)&&(!sys||(s.system||[]).includes(sys))&&(!visitedOnly||isVisited(s))&&(!q||matchPrepared(s._hay,prepared)));
+const prepared=prepareQuery(q);
+const list=(!q&&!pref&&!sys&&!visitedOnly)?GOJUON_SHRINES
+ :ALL_SHRINES.filter(s=>(!pref||s.pref===pref)&&(!sys||(s.system||[]).includes(sys))&&(!visitedOnly||isVisited(s))&&(!q||matchPrepared(s._hay,prepared)));
 lastList=list;
 document.getElementById("info").textContent="収録 "+ALL_SHRINES.length.toLocaleString()+" 社／神様 "+KAMI_NAMES.size.toLocaleString()+" 柱・人　表示中 "+list.length.toLocaleString()+" 社";
 /* 御神名の候補（部分一致・表記揺れ） */
