@@ -1196,7 +1196,7 @@ if(typeof L === "undefined"){ $("#mapNote").textContent = "地図ライブラリ
 artMap = L.map("map", { worldCopyJump:true, minZoom:2, maxZoom:9, renderer:L.canvas() });
 artMap.fitBounds([[-58,-180],[84,180]]);
 markerLayer = L.layerGroup().addTo(artMap);
-fetch("land.geojson").then(res => res.json()).then(j => {
+fetch("land-hires.geojson") /* Natural Earth 10m land (public domain) */.then(res => res.json()).then(j => {
 const pal = mapPalette();
 landLayer = L.geoJSON(j, { style:{ fillColor:pal.land, fillOpacity:1, color:pal.landStroke, weight:0.6 } }).addTo(artMap);
 landLayer.bringToBack();

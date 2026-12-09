@@ -753,7 +753,7 @@ renderPins();
 }
 $("#moreBtn").addEventListener("click", renderBatch);
 
-/* ---------- 地図（Leaflet + 同梱 land.geojson、外部タイルなし） ---------- */
+/* ---------- 地図（Leaflet + 同梱 land-hires.geojson（Natural Earth 10m）、外部タイルなし） ---------- */
 let map = null, pinLayer = null, landLayer = null;
 /* 地図の色は明暗に連動する（ダーク時は陸地を夜の薄墨に、ピンの金は明るく） */
 function mapPalette(){
@@ -766,7 +766,7 @@ function initMap(){
 map = L.map("map", { worldCopyJump:true, minZoom:2, maxZoom:9, zoomSnap:0.5, renderer:L.canvas() });
 map.fitBounds([[-58,-180],[84,180]]);
 pinLayer = L.layerGroup().addTo(map);
-fetch("land.geojson").then(res => res.json()).then(j => {
+fetch("land-hires.geojson") /* Natural Earth 10m land (public domain) */.then(res => res.json()).then(j => {
 const pal = mapPalette();
 landLayer = L.geoJSON(j, { style:{ fillColor:pal.land, fillOpacity:1, color:pal.landStroke, weight:0.6 } }).addTo(map);
 landLayer.bringToBack();
