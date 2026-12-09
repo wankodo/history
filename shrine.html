@@ -79,6 +79,17 @@ html[data-theme="dark"] .tt-switch{border-color:var(--ink)}
 .searchbox select:focus{border-bottom-color:var(--accent)}
 .chip{font:inherit;font-size:12px;letter-spacing:.14em;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--ink-soft);cursor:pointer}
 .chip:hover{color:var(--accent);border-color:var(--accent)}
+.collection-ctl{text-align:center}
+.collection-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);font-weight:600}
+.collection-btn:focus-visible,.visited-toggle:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.visited-count{display:block;margin-top:6px;font-size:11.5px;letter-spacing:.18em;color:var(--ink-faint)}
+.visited-row{position:relative;z-index:1;text-align:center;margin:-4px 0 14px}
+.visited-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:12.5px;letter-spacing:.14em;color:var(--ink-soft);cursor:pointer;background:var(--paper)}
+.visited-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.visited-toggle input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer}
+.visited-toggle:has(input:checked){border-color:var(--accent);color:var(--accent);font-weight:600}
+#shrines .card.visited{border-color:var(--accent)}
+#shrines .card.visited::after{border-color:var(--accent);opacity:.35}
 .info{text-align:center;font-size:11.5px;letter-spacing:.3em;color:var(--ink-faint);padding:26px 0 4px}
 
 /* ---------- 一覧とプロフィール ---------- */
@@ -219,10 +230,11 @@ document.documentElement.setAttribute("data-theme","dark");
 <div class="ctl"><label for="q">検索</label><input id="q" type="search" placeholder="御神名・神社名・地名（例：スサノオ、出雲、京都）" aria-label="検索"></div>
 <div class="ctl"><label for="pref">都道府県・海外</label><select id="pref" aria-label="都道府県で絞る"><option value="">すべての地域</option></select></div>
 <div class="ctl"><label for="system">系統</label><select id="system" aria-label="系統で絞る"><option value="">すべての系統</option></select></div>
+<div class="ctl collection-ctl"><label id="collectionLabel">参拝コレクション</label><button type="button" class="chip collection-btn" id="visitedOnlyBtn" aria-pressed="false" aria-describedby="visitedCount">行った神社だけ</button><span class="visited-count" id="visitedCount">0社参拝済み</span></div>
 </div>
 <div id="kamiResults"></div>
 <div id="map" aria-label="神社の世界地図"></div>
-<p class="map-note">世界地図（国内・海外の収録神社。絞り込みに連動します）</p>
+<p class="map-note">世界地図（国内・海外の収録神社。絞り込みに連動し、参拝済みは大きく濃い点で表示します）</p>
 <p class="info" id="info"></p>
 <div class="cols">
 <section><h2 class="sec-head">神社</h2><div id="shrines"></div><div id="moreBox"></div></section>
@@ -233,7 +245,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <div class="ctl" style="text-align:center;margin-top:18px"><label for="toolQ">道具を検索</label><input id="toolQ" type="search" placeholder="道具名・読み（例：おおぬさ、玉串、すず）" aria-label="道具を検索" style="font-family:var(--serif);font-size:16px;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--ink);padding:4px 2px 6px;width:min(400px,80vw);outline:none"></div>
 <div class="tools-grid" id="toolsGrid"></div></section>
 <section class="card about"><h2>この名録について</h2>
-<p>祭神は各神社の公式サイト・自治体等の紹介文・由緒の表記を優先し、延喜式神名帳・風土記等の史料、境内社・摂末社の祭神、合祀神、御霊・祖神、地方の氏神・産土神・地主神、歴史上の人物や地域功労者が神として祀られている例も収録しています。書籍や古典に名前が無い神でも、神社の紹介文から拾える範囲は入れています。紹介文に無い神名・系譜・神格は推測で作らず、名前が確認できないものは「祭神名不明」「地主神と伝わる」等の形で未確認として記録しています。比売神・姫神・比咩神・媛神等は、そのエリアの女性神という意味合いが強いため原則として神社・土地ごとに別の神として扱い、系列（総本社・分社・勧請元等）と、誰とセットで祀られているかが同じで同じ神と判断できる場合だけ、根拠を明記してまとめています。稲荷神社の祭神は宇迦之御魂神系・大宜都比売神系・保食神系・大歳神系等に分かれるため、「稲荷神」「稲荷大神」とだけある場合は一律に宇迦之御魂神へ寄せず、紹介文・由緒・相殿のセット・系列で確認できた系統だけを記録し、確認できないものは系統未確認として残しています。オオナムチ系（大己貴命・大国主命・大物主神・大穴牟遅神等）も、古い土地神を後からオオナムチとして祀っている可能性や、年中行事・祭礼・神事・由緒・ご神徳の特色が本来のオオナムチから離れている柱は、神社名・地名と特色の根拠を付けて別の神として扱っています。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。秀真伝（ホツマツタエ）・旧事本紀（クジホンキ、先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。竹内文書は昭和初期に公開された文書群で、原文まるごとはネットで無料公開されていないため、ここでは公開資料で確認できた範囲だけを収録しています。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。追加収録分は、OpenStreetMap（© OpenStreetMap contributors、ODbL 1.0）、Overture Maps Places（CDLA Permissive 2.0・Apache 2.0・CC0等の混在）、国税庁法人番号公表サイト（国税庁）の全件ダウンロードデータを加工して作成した静的データです。国税庁データは公共データ利用規約（第1.0版）に基づき、出典を明記して加工・編集しています。祭神の一部は、日本語版Wikipediaのダンプ（CC BY-SA）から事実項目だけを抽出し、出典リンクを付けています。各神社カードの「御由緒（要約）」「紹介（要約）」は、出典で確認できた由緒・歴史・沿革・概要等の記述を要約して折りたたみ表示したもので（Wikipediaは先頭部分の抽出、神社庁公式・各神社公式サイトは事実の短い要約）、出典に無い内容は推測で作っていません。付け先は座標・住所・市区町村・町名・祭神で確実に一致した神社だけに限っています。由緒が確認できない神社は欄自体を表示しません。御祭神は、島根・岐阜・愛媛に加え、石川・静岡・滋賀・鳥取・岡山・佐賀・長崎・香川・兵庫の各県神社庁公式一覧・個別ページと、Wikipedia都道府県別神社一覧でも補っています（各カードに祭神出典を表示）。追加収録分の祭神は、出典で確認できたものだけを表示し、確認できないものは「祭神：未確認」としています。系統は、祭神・神社名・由緒など確認できる範囲で付け、確認できない神社は「系統：不明」と表示しています。海外の神社も現存確認できる範囲で収録しています。神社の写真と神様の絵は、Wikimedia Commons等でパブリックドメイン・CC0・CC BY・CC BY-SA等のライセンスが明示されたものだけを使い、各画像の下に出典とライセンスを表記しています。権利確認が取れないものは載せていません。初詣参拝者数は年間参拝者数ではなく、正月三が日の人出です。出どころは、警察庁「新年の人出と年末年始の登山者に対する警察措置について」（2009年1月発表、主催者調べ。全国集計はこの年が最後で以後は発表されていません）と、神宮司庁発表（伊勢神宮）・出雲市公表資料（出雲大社）・香取市公式サイト（香取神宮）で、集計年と期間を各カードに明記しています。公表値が確認できない神社は欄自体を表示せず、推測の数字は入れていません。</p></section>
+<p>祭神は各神社の公式サイト・自治体等の紹介文・由緒の表記を優先し、延喜式神名帳・風土記等の史料、境内社・摂末社の祭神、合祀神、御霊・祖神、地方の氏神・産土神・地主神、歴史上の人物や地域功労者が神として祀られている例も収録しています。書籍や古典に名前が無い神でも、神社の紹介文から拾える範囲は入れています。紹介文に無い神名・系譜・神格は推測で作らず、名前が確認できないものは「祭神名不明」「地主神と伝わる」等の形で未確認として記録しています。比売神・姫神・比咩神・媛神等は、そのエリアの女性神という意味合いが強いため原則として神社・土地ごとに別の神として扱い、系列（総本社・分社・勧請元等）と、誰とセットで祀られているかが同じで同じ神と判断できる場合だけ、根拠を明記してまとめています。稲荷神社の祭神は宇迦之御魂神系・大宜都比売神系・保食神系・大歳神系等に分かれるため、「稲荷神」「稲荷大神」とだけある場合は一律に宇迦之御魂神へ寄せず、紹介文・由緒・相殿のセット・系列で確認できた系統だけを記録し、確認できないものは系統未確認として残しています。オオナムチ系（大己貴命・大国主命・大物主神・大穴牟遅神等）も、古い土地神を後からオオナムチとして祀っている可能性や、年中行事・祭礼・神事・由緒・ご神徳の特色が本来のオオナムチから離れている柱は、神社名・地名と特色の根拠を付けて別の神として扱っています。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。秀真伝（ホツマツタエ）・旧事本紀（クジホンキ、先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。竹内文書は昭和初期に公開された文書群で、原文まるごとはネットで無料公開されていないため、ここでは公開資料で確認できた範囲だけを収録しています。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。追加収録分は、OpenStreetMap（© OpenStreetMap contributors、ODbL 1.0）、Overture Maps Places（CDLA Permissive 2.0・Apache 2.0・CC0等の混在）、国税庁法人番号公表サイト（国税庁）の全件ダウンロードデータを加工して作成した静的データです。国税庁データは公共データ利用規約（第1.0版）に基づき、出典を明記して加工・編集しています。祭神の一部は、日本語版Wikipediaのダンプ（CC BY-SA）から事実項目だけを抽出し、出典リンクを付けています。各神社カードの「御由緒（要約）」「紹介（要約）」は、出典で確認できた由緒・歴史・沿革・概要等の記述を要約して折りたたみ表示したもので（Wikipediaは先頭部分の抽出、神社庁公式・各神社公式サイトは事実の短い要約）、出典に無い内容は推測で作っていません。付け先は座標・住所・市区町村・町名・祭神で確実に一致した神社だけに限っています。由緒が確認できない神社は欄自体を表示しません。御祭神は、島根・岐阜・愛媛に加え、石川・静岡・滋賀・鳥取・岡山・佐賀・長崎・香川・兵庫の各県神社庁公式一覧・個別ページと、Wikipedia都道府県別神社一覧でも補っています（各カードに祭神出典を表示）。追加収録分の祭神は、出典で確認できたものだけを表示し、確認できないものは「祭神：未確認」としています。系統は、祭神・神社名・由緒など確認できる範囲で付け、確認できない神社は「系統：不明」と表示しています。海外の神社も現存確認できる範囲で収録しています。神社の写真と神様の絵は、Wikimedia Commons等でパブリックドメイン・CC0・CC BY・CC BY-SA等のライセンスが明示されたものだけを使い、各画像の下に出典とライセンスを表記しています。権利確認が取れないものは載せていません。初詣参拝者数は年間参拝者数ではなく、正月三が日の人出です。出どころは、警察庁「新年の人出と年末年始の登山者に対する警察措置について」（2009年1月発表、主催者調べ。全国集計はこの年が最後で以後は発表されていません）と、神宮司庁発表（伊勢神宮）・出雲市公表資料（出雲大社）・香取市公式サイト（香取神宮）で、集計年と期間を各カードに明記しています。公表値が確認できない神社は欄自体を表示せず、推測の数字は入れていません。</p><p>参拝コレクションの「行った」チェックは、このブラウザのlocalStorageにだけ保存されます。アカウント登録は不要で、サーバーへ送信されません。ブラウザのサイトデータを消すと、コレクションも消えます。</p></section>
 </main>
 <footer><div class="wrap">
 <p class="note">本サイトは非公式の個人ツールです。祭神・系譜などの情報は神社公式サイトや公開資料に基づく概略です。諸説があり、学術的な正確さを保証するものではありません。</p>
@@ -438,6 +450,30 @@ function normalizeRegion(sh){
 }
 const EXTRA=(window.SHRINE_EXTRA||[]).map(r=>normalizeRegion({shrine:r[0],pref:r[1],city:r[2],lat:r[3],lon:r[4],system:r[5]||[],kami:[...(r[6]||[])],kamiCanon:[...(r[12]||r[6]||[])],srcType:r[7],source:r[8]||"",address:r[9]||"",corporateNumber:r[10]||"",furigana:r[11]||"",note:r[13]||"",detailSources:r[14]||[],extra:true}));
 const ALL_SHRINES=SHRINES.map(normalizeRegion).concat(EXTRA);
+/* 参拝コレクション：チェック状態はこのブラウザのlocalStorageだけに保存する。
+   同名・同住所のカードが複数あっても混ざらないよう、基本キーに出現順を足して一意にする。 */
+const VISITED_STORAGE_KEY="shrine-visited-v1";
+let visitedOnly=false;
+const visitedSet=new Set();
+try{const savedVisited=JSON.parse(localStorage.getItem(VISITED_STORAGE_KEY)||"[]");
+ if(Array.isArray(savedVisited))savedVisited.forEach(k=>{if(typeof k==="string")visitedSet.add(k);});}catch(e){}
+(()=>{const seen=new Map();ALL_SHRINES.forEach(sh=>{
+ const base=[sh.shrine,sh.pref||"",sh.city||"",sh.address||"",
+  Number.isFinite(sh.lat)?sh.lat.toFixed(5):"",Number.isFinite(sh.lon)?sh.lon.toFixed(5):"",
+  sh.corporateNumber||"",sh.source||""].join("|");
+ const n=seen.get(base)||0;seen.set(base,n+1);
+ sh._visitedKey=n?base+"#"+(n+1):base;});})();
+function isVisited(sh){return visitedSet.has(sh._visitedKey);}
+function visitedCount(){return ALL_SHRINES.reduce((n,sh)=>n+(isVisited(sh)?1:0),0);}
+function saveVisited(){try{localStorage.setItem(VISITED_STORAGE_KEY,JSON.stringify([...visitedSet]));}catch(e){}}
+function updateVisitedUI(){
+ const countEl=document.getElementById("visitedCount");
+ if(countEl)countEl.textContent=visitedCount().toLocaleString()+"社参拝済み";
+ const btn=document.getElementById("visitedOnlyBtn");
+ if(btn)btn.setAttribute("aria-pressed",String(visitedOnly));}
+function visitedHTML(sh){const v=isVisited(sh);
+ return '<div class="visited-row"><label class="visited-toggle"><input type="checkbox" data-visited-key="'+esc(sh._visitedKey)+'"'+(v?' checked':'')+' aria-label="'+esc(sh.shrine)+'に行った"><span>'+(v?'参拝済み':'行った')+'</span></label></div>';}
+updateVisitedUI();
 /* 神社―祭神関係（公式紹介文・延喜式神名帳・風土記・Wikipediaダンプ等から静的化）を結ぶ */
 (function(){
  const byNamePref=new Map(), byName=new Map();
@@ -714,12 +750,18 @@ drawMap(lastList);}).catch(()=>drawMap(lastList));}catch(e){drawMap(lastList);}}
 function drawMap(list){
 if(!map||!mapLayer)return;mapLayer.clearLayers();
 const pts=list.filter(s=>typeof s.lat==="number"&&typeof s.lon==="number");
-const step=pts.length>4000?Math.ceil(pts.length/4000):1;
-for(let i=0;i<pts.length;i+=step){const sh=pts[i];
-const m=L.circleMarker([sh.lat,sh.lon],{radius:pts.length>500?2.2:4,color:"#a03c31",weight:1,fillColor:"#a03c31",fillOpacity:0.55});
-m.bindPopup("<b>"+esc(sh.shrine)+"</b>"+(sh.kana?"（"+esc(hira(sh.kana))+"）":"")+"<br>"+esc(sh.pref||"")+" "+esc(sh.city||"")+"<br>系統："+esc((sh.system||[]).join("・")||"不明"));
+const visitedPts=pts.filter(isVisited), otherPts=pts.filter(sh=>!isVisited(sh));
+const step=otherPts.length>4000?Math.ceil(otherPts.length/4000):1;
+const visitedStep=visitedPts.length>8000?Math.ceil(visitedPts.length/8000):1;
+function drawPoint(sh,visited){
+const m=L.circleMarker([sh.lat,sh.lon],visited
+ ?{radius:pts.length>500?4.5:6,color:"#1c1b18",weight:2,fillColor:"#d99a2b",fillOpacity:0.95}
+ :{radius:pts.length>500?2.2:4,color:"#a03c31",weight:1,fillColor:"#a03c31",fillOpacity:0.55});
+m.bindPopup("<b>"+esc(sh.shrine)+"</b>"+(sh.kana?"（"+esc(hira(sh.kana))+"）":"")+"<br>"+esc(sh.pref||"")+" "+esc(sh.city||"")+"<br>系統："+esc((sh.system||[]).join("・")||"不明")+(visited?"<br><b>参拝済み</b>":""));
 m.on("click",()=>{document.getElementById("q").value=sh.shrine;showLimit=60;renderShrines(false);});
-m.addTo(mapLayer);}}
+m.addTo(mapLayer);}
+for(let i=0;i<otherPts.length;i+=step)drawPoint(otherPts[i],false);
+for(let i=0;i<visitedPts.length;i+=visitedStep)drawPoint(visitedPts[i],true);}
 /* 初詣参拝者数（shrine-hatsumode.js）を神社カードへ結ぶ。
    神社名・都道府県・市区町村が一致したカードだけに付ける。 */
 (function(){
@@ -755,7 +797,7 @@ function renderShrines(resetLimit=true){
 if(resetLimit)showLimit=60;
 const q=document.getElementById("q").value.trim(), pref=prefSel.value, sys=sysSel.value;
 syncSearchUrl(q);
-const prepared=prepareQuery(q);const list=ALL_SHRINES.filter(s=>(!pref||s.pref===pref)&&(!sys||(s.system||[]).includes(sys))&&(!q||matchPrepared(s._hay,prepared)));
+const prepared=prepareQuery(q);const list=ALL_SHRINES.filter(s=>(!pref||s.pref===pref)&&(!sys||(s.system||[]).includes(sys))&&(!visitedOnly||isVisited(s))&&(!q||matchPrepared(s._hay,prepared)));
 lastList=list;
 document.getElementById("info").textContent="収録 "+ALL_SHRINES.length.toLocaleString()+" 社／神様 "+KAMI_NAMES.size.toLocaleString()+" 柱・人　表示中 "+list.length.toLocaleString()+" 社";
 /* 御神名の候補（部分一致・表記揺れ） */
@@ -768,15 +810,27 @@ kbox.innerHTML=ks.length?'<div class="klabel">御神名の候補</div>'+ks.map(k
 else kbox.innerHTML="";
 const shown=list.slice(0,showLimit);
 document.getElementById("shrines").innerHTML=shown.length?shown.map(sh=>
-'<div class="card"><h2>'+esc(sh.shrine)+kanaSpan(sh.kana)+"</h2>"+'<div class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+(sh.address?" "+esc(sh.address):"")+'</div>'
-+systemHTML(sh)+figHTML(IMG.shrines[sh.shrine],sh.shrine)+'<div>'+
+'<div class="card'+(isVisited(sh)?' visited':'')+'"><h2>'+esc(sh.shrine)+kanaSpan(sh.kana)+"</h2>"+'<div class="loc">'+esc(sh.pref||"")+" "+esc(sh.city||"")+(sh.address?" "+esc(sh.address):"")+'</div>'
++visitedHTML(sh)+systemHTML(sh)+figHTML(IMG.shrines[sh.shrine],sh.shrine)+'<div>'+
 ((sh.kami&&sh.kami.length)?sh.kami.map((k,i)=>'<span class="kami" data-kami="'+esc((sh.kamiCanon||[])[i]||k)+'" title="'+esc((sh.kamiCanon||[])[i]||k)+'">'+esc(k)+'</span>').join(""):'<span class="loc">祭神：未確認</span>')+
 '</div>'+hatsumodeHTML(sh)+yuishoHTML(sh)
 +sourceHTML(sh)+'</div>').join("")
-:'<div class="card empty">見つかりませんでした。表記を変えて試してください。</div>';
+:(visitedOnly&&visitedCount()===0
+ ?'<div class="card empty">まだ参拝済みの神社がありません。「行った神社だけ」を解除して、神社カードの「行った」にチェックを付けると、ここにコレクションとして集まります。</div>'
+ :'<div class="card empty">見つかりませんでした。表記を変えて試してください。</div>');
 document.getElementById("moreBox").innerHTML=list.length>showLimit?'<button class="chip" id="moreBtn">もっと表示する（残り '+(list.length-showLimit).toLocaleString()+' 社）</button>':"";
 const mb=document.getElementById("moreBtn");if(mb)mb.onclick=()=>{showLimit+=120;renderShrines(false);};
-bindKami();try{initMap();drawMap(list);}catch(e){}}
+bindKami();
+document.querySelectorAll("[data-visited-key]").forEach(input=>{input.onchange=()=>{
+ const key=input.dataset.visitedKey;
+ if(input.checked)visitedSet.add(key);else visitedSet.delete(key);
+ saveVisited();updateVisitedUI();
+ if(visitedOnly&&!input.checked){renderShrines(false);return;}
+ const card=input.closest(".card");if(card)card.classList.toggle("visited",input.checked);
+ const label=input.closest(".visited-toggle")?.querySelector("span");
+ if(label)label.textContent=input.checked?"参拝済み":"行った";
+ try{drawMap(lastList);}catch(e){}};});
+try{initMap();drawMap(list);}catch(e){}}
 function cleanKamiDisplay(name){let s=String(name||"").trim().replace(/\b(?:null|undefined|NaN)\b/gi,"").replace(/\?/g,"？"); s=s.replace(/同一神か？）？/g,"同一神か未確認）"); s=s.replace(/か？）/g,"か未確認）"); s=s.replace(/？）/g,"か未確認）"); s=s.replace(/？+$/,"（未確認）"); return s;}
 function cleanDisplayText(s){
  let t=String(s||"").replace(/\s+/g," ").trim();
@@ -1082,7 +1136,7 @@ box.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{currentMode=b.data
 function bindProfileLinks(box){
 bindKami();
 box.querySelectorAll("[data-shrine]").forEach(el=>el.onclick=()=>{
-document.getElementById("q").value=el.dataset.shrine;prefSel.value="";sysSel.value="";renderShrines();
+document.getElementById("q").value=el.dataset.shrine;prefSel.value="";sysSel.value="";visitedOnly=false;updateVisitedUI();renderShrines();
 document.getElementById("shrines").scrollIntoView({behavior:"smooth"});});}
 function bindKami(){document.querySelectorAll("[data-kami]").forEach(el=>{el.onclick=()=>{renderProfile(el.dataset.kami);
 if(window.innerWidth<=760)document.getElementById("profile").scrollIntoView({behavior:"smooth"});};});}
@@ -1105,6 +1159,8 @@ let debounce=null;
 document.getElementById("q").addEventListener("input",()=>{clearTimeout(debounce);debounce=setTimeout(()=>renderShrines(),120);});
 prefSel.addEventListener("change",()=>renderShrines());
 sysSel.addEventListener("change",()=>renderShrines());
+const visitedOnlyBtn=document.getElementById("visitedOnlyBtn");
+if(visitedOnlyBtn)visitedOnlyBtn.addEventListener("click",()=>{visitedOnly=!visitedOnly;updateVisitedUI();renderShrines();});
 renderShrines();renderProfile("天照大御神");
 </script>
 <script>
