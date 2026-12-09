@@ -241,7 +241,7 @@ document.documentElement.setAttribute("data-theme","dark");
 </header>
 <main class="wrap">
 <div class="searchbox">
-<div class="ctl"><label for="q">検索</label><input id="q" type="search" placeholder="御神名・神社名・地名（例：スサノオ、出雲、京都）" aria-label="検索"></div>
+<div class="ctl"><label for="q">検索</label><input id="q" type="search" placeholder="御神名・神社名・地名（町名・住所・郵便番号も可。例：スサノオ、出雲、京都）" aria-label="検索"></div>
 <div class="ctl"><label for="pref">都道府県・海外</label><select id="pref" aria-label="都道府県で絞る"><option value="">すべての地域</option></select></div>
 <div class="ctl"><label for="system">系統</label><select id="system" aria-label="系統で絞る"><option value="">すべての系統</option></select></div>
 <div class="ctl collection-ctl"><label id="collectionLabel">参拝コレクション</label><button type="button" class="chip collection-btn" id="visitedOnlyBtn" aria-pressed="false" aria-describedby="visitedCount">行った神社だけ</button><span class="visited-count" id="visitedCount">0社参拝済み</span>
@@ -269,7 +269,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <div class="ctl" style="text-align:center;margin-top:18px"><label for="toolQ">道具を検索</label><input id="toolQ" type="search" placeholder="道具名・読み（例：おおぬさ、玉串、すず）" aria-label="道具を検索" style="font-family:var(--serif);font-size:16px;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--ink);padding:4px 2px 6px;width:min(400px,80vw);outline:none"></div>
 <div class="tools-grid" id="toolsGrid"></div></section>
 <section class="card about"><h2>この名録について</h2>
-<p>祭神は各神社の公式サイト・自治体等の紹介文・由緒の表記を優先し、延喜式神名帳・風土記等の史料、境内社・摂末社の祭神、合祀神、御霊・祖神、地方の氏神・産土神・地主神、歴史上の人物や地域功労者が神として祀られている例も収録しています。書籍や古典に名前が無い神でも、神社の紹介文から拾える範囲は入れています。紹介文に無い神名・系譜・神格は推測で作らず、名前が確認できないものは「祭神名不明」「地主神と伝わる」等の形で未確認として記録しています。比売神・姫神・比咩神・媛神等は、そのエリアの女性神という意味合いが強いため原則として神社・土地ごとに別の神として扱い、系列（総本社・分社・勧請元等）と、誰とセットで祀られているかが同じで同じ神と判断できる場合だけ、根拠を明記してまとめています。稲荷神社の祭神は宇迦之御魂神系・大宜都比売神系・保食神系・大歳神系等に分かれるため、「稲荷神」「稲荷大神」とだけある場合は一律に宇迦之御魂神へ寄せず、紹介文・由緒・相殿のセット・系列で確認できた系統だけを記録し、確認できないものは系統未確認として残しています。オオナムチ系（大己貴命・大国主命・大物主神・大穴牟遅神等）も、古い土地神を後からオオナムチとして祀っている可能性や、年中行事・祭礼・神事・由緒・ご神徳の特色が本来のオオナムチから離れている柱は、神社名・地名と特色の根拠を付けて別の神として扱っています。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。秀真伝（ホツマツタエ）・旧事本紀（クジホンキ、先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。竹内文書は昭和初期に公開された文書群で、原文まるごとはネットで無料公開されていないため、ここでは公開資料で確認できた範囲だけを収録しています。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。追加収録分は、OpenStreetMap（© OpenStreetMap contributors、ODbL 1.0）、Overture Maps Places（CDLA Permissive 2.0・Apache 2.0・CC0等の混在）、国税庁法人番号公表サイト（国税庁）の全件ダウンロードデータを加工して作成した静的データです。国税庁データは公共データ利用規約（第1.0版）に基づき、出典を明記して加工・編集しています。各神社カードの所在地は、町名・大字等まで確認できた分を表示しています。既存データに住所が無い分は、都道府県神社庁公式一覧・個別ページ、国税庁法人番号公表サイトで重複と判定できた法人所在地、日本語Wikipediaの所在地、OpenStreetMapの住所タグ、Overture Maps Placesの住所を照合し、確実に一致した神社だけに補っています。確認できない分は都道府県・市区町村までの表示で、推測で住所は作っていません。祭神の一部は、日本語版Wikipediaのダンプ（CC BY-SA）から事実項目だけを抽出し、出典リンクを付けています。各神社カードの「御由緒（要約）」「紹介（要約）」は、出典で確認できた由緒・歴史・沿革・概要等の記述を要約して折りたたみ表示したもので（Wikipediaは先頭部分の抽出、神社庁公式・各神社公式サイトは事実の短い要約）、出典に無い内容は推測で作っていません。付け先は座標・住所・市区町村・町名・祭神で確実に一致した神社だけに限っています。由緒が確認できない神社は欄自体を表示しません。御祭神は、島根・岐阜・愛媛に加え、石川・静岡・滋賀・鳥取・岡山・佐賀・長崎・香川・兵庫の各県神社庁公式一覧・個別ページと、Wikipedia都道府県別神社一覧でも補っています（各カードに祭神出典を表示）。追加収録分の祭神は、出典で確認できたものだけを表示し、確認できないものは「祭神：未確認」としています。系統は、祭神・神社名・由緒など確認できる範囲で付け、確認できない神社は「系統：不明」と表示しています。海外の神社も現存確認できる範囲で収録しています。神社の写真と神様の絵は、Wikimedia Commons等でパブリックドメイン・CC0・CC BY・CC BY-SA等のライセンスが明示されたものだけを使い、各画像の下に出典とライセンスを表記しています。権利確認が取れないものは載せていません。初詣参拝者数は年間参拝者数ではなく、正月三が日等の人出です。出どころは、警察庁「新年の人出と年末年始の登山者に対する警察措置について」（2009年1月発表、主催者調べ。全国集計はこの年が最後で以後は発表されていません）の転載、各神社・自治体・神社本庁・県公式観光サイトの公表値、報道機関による発表報道（見込みは「見込み」と明記）、まっぷるウェブ2027年版の例年の人出（出典を明記）で、集計年と期間を各カードに明記しています。「公表データ」欄には、年間参拝者数・観光入込客数（自治体統計。参拝者数とは集計条件が異なる場合はその旨を明記）、境内・神域面積、創建、例祭、文化財・世界遺産指定、旧社格など、出典で確認できた事実を集計条件と出典付きで載せています。社格・例祭・創建・本殿様式・神体・別名は日本語Wikipedia各記事のinfobox事実項目（CC BY-SA）から短い事実だけを抽出したもので、創建には伝承を含む場合があります。いずれも他者の文章を転載せず、数字・年・期間などの事実のみを記載しています。公表値が確認できない神社は欄自体を表示せず、推測の数字は入れていません。</p><p>参拝コレクションの「行った」チェックは、このブラウザのlocalStorageにだけ保存されます。アカウント登録は不要で、サーバーへ送信されません。ブラウザのサイトデータを消すと、コレクションも消えます。CSV・JSON・KMLで書き出して保存でき、書き出したファイルを読み込むと今のコレクションに合体して復元できます（既存のチェックは消えません）。CSVとKMLはGoogleマイマップへの取り込みにも使えます。</p></section>
+<p>祭神は各神社の公式サイト・自治体等の紹介文・由緒の表記を優先し、延喜式神名帳・風土記等の史料、境内社・摂末社の祭神、合祀神、御霊・祖神、地方の氏神・産土神・地主神、歴史上の人物や地域功労者が神として祀られている例も収録しています。書籍や古典に名前が無い神でも、神社の紹介文から拾える範囲は入れています。紹介文に無い神名・系譜・神格は推測で作らず、名前が確認できないものは「祭神名不明」「地主神と伝わる」等の形で未確認として記録しています。比売神・姫神・比咩神・媛神等は、そのエリアの女性神という意味合いが強いため原則として神社・土地ごとに別の神として扱い、系列（総本社・分社・勧請元等）と、誰とセットで祀られているかが同じで同じ神と判断できる場合だけ、根拠を明記してまとめています。稲荷神社の祭神は宇迦之御魂神系・大宜都比売神系・保食神系・大歳神系等に分かれるため、「稲荷神」「稲荷大神」とだけある場合は一律に宇迦之御魂神へ寄せず、紹介文・由緒・相殿のセット・系列で確認できた系統だけを記録し、確認できないものは系統未確認として残しています。オオナムチ系（大己貴命・大国主命・大物主神・大穴牟遅神等）も、古い土地神を後からオオナムチとして祀っている可能性や、年中行事・祭礼・神事・由緒・ご神徳の特色が本来のオオナムチから離れている柱は、神社名・地名と特色の根拠を付けて別の神として扱っています。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。秀真伝（ホツマツタエ）・旧事本紀（クジホンキ、先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。竹内文書は昭和初期に公開された文書群で、原文まるごとはネットで無料公開されていないため、ここでは公開資料で確認できた範囲だけを収録しています。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。追加収録分は、OpenStreetMap（© OpenStreetMap contributors、ODbL 1.0）、Overture Maps Places（CDLA Permissive 2.0・Apache 2.0・CC0等の混在）、国税庁法人番号公表サイト（国税庁）の全件ダウンロードデータを加工して作成した静的データです。国税庁データは公共データ利用規約（第1.0版）に基づき、出典を明記して加工・編集しています。各神社カードの所在地は、町名・大字等まで確認できた分を表示しています。既存データに住所が無い分は、都道府県神社庁公式一覧・個別ページ、国税庁法人番号公表サイトで重複と判定できた法人所在地、日本語Wikipediaの所在地、OpenStreetMapの住所タグ、Overture Maps Placesの住所を照合し、確実に一致した神社だけに補っています。確認できない分は都道府県・市区町村までの表示で、推測で住所は作っていません。地名検索は、都道府県・市区町村・町名・大字・番地まで引けます（住所が確認できている神社）。全角／半角の数字、漢数字の丁目・番地、ハイフン形式の住所、大字・字の有無、ケ／ヶ／が等の表記揺れも吸収します。郵便番号でも引けますが、同一レコードで確認できた分だけです（Overture Maps Places の同一レコードの郵便番号と、OpenStreetMap の同一オブジェクトの郵便番号タグ。推測で作った郵便番号は入れていません）。祭神の一部は、日本語版Wikipediaのダンプ（CC BY-SA）から事実項目だけを抽出し、出典リンクを付けています。各神社カードの「御由緒（要約）」「紹介（要約）」は、出典で確認できた由緒・歴史・沿革・概要等の記述を要約して折りたたみ表示したもので（Wikipediaは先頭部分の抽出、神社庁公式・各神社公式サイトは事実の短い要約）、出典に無い内容は推測で作っていません。付け先は座標・住所・市区町村・町名・祭神で確実に一致した神社だけに限っています。由緒が確認できない神社は欄自体を表示しません。御祭神は、島根・岐阜・愛媛に加え、石川・静岡・滋賀・鳥取・岡山・佐賀・長崎・香川・兵庫の各県神社庁公式一覧・個別ページと、Wikipedia都道府県別神社一覧でも補っています（各カードに祭神出典を表示）。追加収録分の祭神は、出典で確認できたものだけを表示し、確認できないものは「祭神：未確認」としています。系統は、祭神・神社名・由緒など確認できる範囲で付け、確認できない神社は「系統：不明」と表示しています。海外の神社も現存確認できる範囲で収録しています。神社の写真と神様の絵は、Wikimedia Commons等でパブリックドメイン・CC0・CC BY・CC BY-SA等のライセンスが明示されたものだけを使い、各画像の下に出典とライセンスを表記しています。権利確認が取れないものは載せていません。初詣参拝者数は年間参拝者数ではなく、正月三が日等の人出です。出どころは、警察庁「新年の人出と年末年始の登山者に対する警察措置について」（2009年1月発表、主催者調べ。全国集計はこの年が最後で以後は発表されていません）の転載、各神社・自治体・神社本庁・県公式観光サイトの公表値、報道機関による発表報道（見込みは「見込み」と明記）、まっぷるウェブ2027年版の例年の人出（出典を明記）で、集計年と期間を各カードに明記しています。「公表データ」欄には、年間参拝者数・観光入込客数（自治体統計。参拝者数とは集計条件が異なる場合はその旨を明記）、境内・神域面積、創建、例祭、文化財・世界遺産指定、旧社格など、出典で確認できた事実を集計条件と出典付きで載せています。社格・例祭・創建・本殿様式・神体・別名は日本語Wikipedia各記事のinfobox事実項目（CC BY-SA）から短い事実だけを抽出したもので、創建には伝承を含む場合があります。いずれも他者の文章を転載せず、数字・年・期間などの事実のみを記載しています。公表値が確認できない神社は欄自体を表示せず、推測の数字は入れていません。</p><p>参拝コレクションの「行った」チェックは、このブラウザのlocalStorageにだけ保存されます。アカウント登録は不要で、サーバーへ送信されません。ブラウザのサイトデータを消すと、コレクションも消えます。CSV・JSON・KMLで書き出して保存でき、書き出したファイルを読み込むと今のコレクションに合体して復元できます（既存のチェックは消えません）。CSVとKMLはGoogleマイマップへの取り込みにも使えます。</p></section>
 </main>
 <footer><div class="wrap">
 <p class="note">本サイトは非公式の個人ツールです。祭神・系譜などの情報は神社公式サイトや公開資料に基づく概略です。諸説があり、学術的な正確さを保証するものではありません。</p>
@@ -311,6 +311,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <script src="shrine-public-data.js"></script>
 <script src="shrine-wiki-facts.js"></script>
 <script src="shrine-address.js"></script>
+<script src="shrine-postal.js"></script>
 <script src="shrine-visited-aliases.js"></script>
 
 <script>
@@ -733,17 +734,87 @@ function locationText(sh){
  if(sh.displayLocation)return sh.displayLocation;
  return [sh.pref||"",sh.city||"",sh.address||""].filter(Boolean).join(" ");
 }
+/* 郵便番号（shrine-postal.js、検索用）を結ぶ。同一レコードで確認できた分だけ
+   （Overture Maps Places の同一レコード、OpenStreetMap の同一オブジェクト）。
+   推測で作った郵便番号は含まない。表示は変えず、検索対象にだけ足す。 */
+(function(){
+ const byOsm=new Map(), byOv=new Map();
+ ALL_SHRINES.forEach(sh=>{
+  if(sh.source)byOsm.set("osm:"+sh.source,sh);
+  if(Number.isFinite(sh.lat)&&Number.isFinite(sh.lon))
+   byOv.set("ov:"+sh.shrine+"|"+sh.lat.toFixed(5)+"|"+sh.lon.toFixed(5),sh);});
+ let attached=0;
+ (window.SHRINE_POSTAL||[]).forEach(r=>{
+  const sh=byOsm.get(r[0])||byOv.get(r[0]);
+  if(sh&&!sh.postalCode){sh.postalCode=r[1];sh.postalSource=r[2];attached++;}});
+ window.__SHRINE_POSTAL_ATTACHED=attached;
+})();
+/* 地名検索用の正規化。住所の表記揺れを寄せて、町名・番地・郵便番号まで引けるようにする。
+   全角／半角の数字・英字、漢数字（一丁目・二十五番地）、丁目・番・号・番地・条の有無、
+   ハイフン形式（2-5-22）、大字・字の有無、ケ／ヶ／が、之／乃／の、旧字体を吸収する。
+   検索語と所在地の両方に同じ変換をかけるので、表示する住所は変えない。 */
+const KANJI_DIGIT={"〇":0,"零":0,"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9};
+function kanjiNumberToDigits(s){
+ return String(s).replace(/[〇零一二三四五六七八九十百千]+/g,run=>{
+  if(run.length===1&&KANJI_DIGIT[run]!==undefined)return String(KANJI_DIGIT[run]);
+  let total=0,cur=0,seen=false;
+  for(const c of run){
+   if(KANJI_DIGIT[c]!==undefined){cur=KANJI_DIGIT[c];seen=true;}
+   else{const unit=c==="十"?10:c==="百"?100:1000;total+=(cur||1)*unit;cur=0;seen=true;}
+  }
+  return seen?String(total+cur):run;});}
+const LOC_NORM_CACHE=new Map();
+function locNorm(s){
+ if(!s)return "";
+ const raw=String(s);const hit=LOC_NORM_CACHE.get(raw);if(hit!==undefined)return hit;
+ let t=raw.normalize("NFKC").toLowerCase();
+ t=t.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+ t=t.replace(/[ぁぃぅぇぉっゃゅょゎ]/g,c=>({"ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","っ":"つ","ゃ":"や","ゅ":"ゆ","ょ":"よ","ゎ":"わ"}[c]));
+ t=t.replace(/ゐ/g,"い").replace(/ゑ/g,"え").replace(/を/g,"お").replace(/ぢ/g,"じ").replace(/づ/g,"ず");
+ t=t.replace(/[ゖゕ]/g,"け").replace(/が/g,"け");
+ t=t.replace(/之|乃/g,"の");
+ t=[...t].map(c=>OLDKANJI[c]||c).join("");
+ t=kanjiNumberToDigits(t);
+ t=t.replace(/大字|小字/g,"").replace(/字/g,"");
+ t=t.replace(/丁目|番地/g,"").replace(/番|号|条/g,"");
+ t=t.replace(/[\s　・\-ー_()（）「」『』\[\]〒,，.。]/g,"");
+ if(LOC_NORM_CACHE.size<300000)LOC_NORM_CACHE.set(raw,t);
+ return t;}
+/* 都道府県の読み・ローマ字でも引けるようにする（市区町村・町名の読みは出典が無い分は足さない） */
+const PREF_KANA={"北海道":"ほっかいどう","青森県":"あおもり","岩手県":"いわて","宮城県":"みやぎ","秋田県":"あきた","山形県":"やまがた","福島県":"ふくしま","茨城県":"いばらき","栃木県":"とちぎ","群馬県":"ぐんま","埼玉県":"さいたま","千葉県":"ちば","東京都":"とうきょう","神奈川県":"かながわ","新潟県":"にいがた","富山県":"とやま","石川県":"いしかわ","福井県":"ふくい","山梨県":"やまなし","長野県":"ながの","岐阜県":"ぎふ","静岡県":"しずおか","愛知県":"あいち","三重県":"みえ","滋賀県":"しが","京都府":"きょうと","大阪府":"おおさか","兵庫県":"ひょうご","奈良県":"なら","和歌山県":"わかやま","鳥取県":"とっとり","島根県":"しまね","岡山県":"おかやま","広島県":"ひろしま","山口県":"やまぐち","徳島県":"とくしま","香川県":"かがわ","愛媛県":"えひめ","高知県":"こうち","福岡県":"ふくおか","佐賀県":"さが","長崎県":"ながさき","熊本県":"くまもと","大分県":"おおいた","宮崎県":"みやざき","鹿児島県":"かごしま","沖縄県":"おきなわ"};
+const PREF_ROMAJI={};
+Object.entries(PREF_ALIAS).forEach(([k,v])=>{if(/^[a-z]+$/.test(k)&&!/(ken|fu|to)$/.test(k)&&!PREF_ROMAJI[v])PREF_ROMAJI[v]=k;});
+/* 所在地の検索用バリエーション：都道府県・市区町村・町名・番地をつなげた形と、
+   接尾辞（県・市・郡等）を落とした形を作り、住所をそのまま貼っても引けるようにする */
+function locationVariants(sh){
+ const pref=sh.pref||"",city=sh.city||"",addr=sh.address||"",disp=sh.displayLocation||"";
+ const prefCore=pref.replace(/[都道府県]$/,"");
+ const cityAfterGun=city.includes("郡")?city.split("郡").slice(1).join("郡"):"";
+ const cityCores=[...new Set([city,cityAfterGun,
+  city.replace(/[市区町村]$/,""),cityAfterGun.replace(/[市区町村]$/,"")].filter(Boolean))];
+ const out=new Set();
+ const add=x=>{const n=locNorm(x);if(n)out.add(n);};
+ add(disp);add(addr);add(city);add(pref);
+ if(addr||disp){
+  const tail=addr||disp;
+  add(pref+city+tail);add(prefCore+city+tail);
+  cityCores.forEach(c=>{add(c+tail);add(pref+c+tail);add(prefCore+c+tail);});
+ }
+ if(sh.postalCode){add(sh.postalCode);add("〒"+sh.postalCode);}
+ return [...out];}
 /* 検索インデックス（部分一致・表記揺れ） */
 ALL_SHRINES.forEach(sh=>{
-const parts=[sh.shrine,sh.kana,sh.pref,sh.city,sh.rawPref,sh.rawCity,sh.address,sh.displayLocation,sh.corporateNumber,sh.furigana,sh.note,sh.yuisho,sh.hatsumode,...(sh.system||[]),...(sh.kami||[]),...(sh.kamiCanon||[])];
+const parts=[sh.shrine,sh.kana,sh.pref,sh.city,sh.rawPref,sh.rawCity,sh.address,sh.displayLocation,sh.postalCode,PREF_KANA[sh.pref],PREF_ROMAJI[sh.pref],sh.corporateNumber,sh.furigana,sh.note,sh.yuisho,sh.hatsumode,...(sh.system||[]),...(sh.kami||[]),...(sh.kamiCanon||[])];
 (sh.kamiCanon||[]).forEach(k=>{const p=PROFILES[k];if(p){if(p.kana)parts.push(p.kana);(p.aliases||[]).forEach(a=>parts.push(a));}});
+const locVars=locationVariants(sh);
 sh._hay=parts.filter(Boolean).map(x=>{const n=norm(x);return n+" "+n.replace(/之|乃|の/g,"");}).join(" ")
+ +" "+locVars.join(" ")
  +" "+(sh.kamiCanon||[]).flatMap(k=>normKeys(k)).join(" ");
 sh._nameKeys=normKeys(sh.shrine);
 sh._nameNorms=[sh.shrine,sh.kana,sh.furigana].filter(Boolean).map(x=>norm(x)).filter(Boolean);
 sh._kamiNorms=[...(sh.kami||[]),...(sh.kamiCanon||[])].map(x=>norm(x)).filter(Boolean);
 sh._prefNorm=norm(sh.pref||"");
-sh._locNorms=[sh.city,sh.address,sh.displayLocation].filter(Boolean).map(x=>norm(x)).filter(Boolean);
+sh._locNorms=[...new Set([sh.city,sh.address,sh.displayLocation].filter(Boolean).map(x=>norm(x)).filter(Boolean).concat(locVars))];
 sh._systemNorms=(sh.system||[]).map(x=>norm(x)).filter(Boolean);});
 const KAMI_INDEX=[...KAMI_NAMES].map(k=>{const p=PROFILES[k]||{};
  const primary=[k,p.name,p.kana,...(p.aliases||[])].filter(Boolean);
@@ -779,8 +850,8 @@ function kamiScore(k,prepared){
 }
 function matchTokens(hay,q){const toks=q.trim().split(/[\s　]+/).filter(Boolean);
 return toks.every(t=>normKeys(t).some(k=>hay.includes(k))||hay.includes(norm(t)));}
-function prepareQuery(q){return q.trim().split(/[\s　]+/).filter(Boolean).map(t=>({keys:normKeys(t),norm:norm(t)}));}
-function matchPrepared(hay,prepared){return prepared.every(t=>t.keys.some(k=>hay.includes(k))||hay.includes(t.norm));}
+function prepareQuery(q){return q.trim().split(/[\s　]+/).filter(Boolean).map(t=>({keys:normKeys(t),norm:norm(t),loc:locNorm(t)}));}
+function matchPrepared(hay,prepared){return prepared.every(t=>t.keys.some(k=>hay.includes(k))||hay.includes(t.norm)||(t.loc&&t.loc.length>=2&&hay.includes(t.loc)));}
 const prefSel=document.getElementById("pref"), sysSel=document.getElementById("system");
 (()=>{const regions=new Set(ALL_SHRINES.map(s=>s.pref).filter(Boolean));
  const overseas=[...regions].filter(p=>!PREF_ORDER.includes(p)).sort((a,b)=>(a==="海外（その他）")-(b==="海外（その他）")||a.localeCompare(b,"ja"));
@@ -1039,6 +1110,7 @@ function shrineRelevance(sh,prepared){
     else if(sh._kamiNorms.some(n=>n===q||clean(n).includes(q))||keys.some(k=>sh._kamiNorms.some(n=>n===k||clean(n).includes(k))))best=2200;
     else if((sh._prefNorm&&(sh._prefNorm===q||sh._prefNorm.startsWith(q)))
      ||sh._locNorms.some(n=>clean(n).includes(q))
+     ||(t.loc&&t.loc.length>=2&&sh._locNorms.some(n=>n.includes(t.loc)))
      ||keys.some(k=>k.length>=2&&sh._locNorms.some(n=>clean(n).includes(k))))best=1800;
     else if(sh._systemNorms.some(n=>n.includes(q)))best=600;
    }
