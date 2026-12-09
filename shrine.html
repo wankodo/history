@@ -258,7 +258,7 @@ document.documentElement.setAttribute("data-theme","dark");
 </div>
 <div id="kamiResults"></div>
 <div id="map" aria-label="神社の世界地図"></div>
-<p class="map-note">世界地図（国内・海外の収録神社。絞り込みに連動し、参拝済みは大きく濃い点で表示します）</p>
+<p class="map-note">世界地図（国内・海外の収録神社。絞り込みに連動して表示中の神社へ寄り、参拝済みは大きく濃い点で表示します。座標が確認できていない神社は点が出ません）</p>
 <p class="info" id="info"></p>
 <div class="cols">
 <section><h2 class="sec-head">神社</h2><div id="shrines"></div><div id="moreBox"></div></section>
@@ -269,7 +269,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <div class="ctl" style="text-align:center;margin-top:18px"><label for="toolQ">道具を検索</label><input id="toolQ" type="search" placeholder="道具名・読み（例：おおぬさ、玉串、すず）" aria-label="道具を検索" style="font-family:var(--serif);font-size:16px;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--ink);padding:4px 2px 6px;width:min(400px,80vw);outline:none"></div>
 <div class="tools-grid" id="toolsGrid"></div></section>
 <section class="card about"><h2>この名録について</h2>
-<p>祭神は各神社の公式サイト・自治体等の紹介文・由緒の表記を優先し、延喜式神名帳・風土記等の史料、境内社・摂末社の祭神、合祀神、御霊・祖神、地方の氏神・産土神・地主神、歴史上の人物や地域功労者が神として祀られている例も収録しています。書籍や古典に名前が無い神でも、神社の紹介文から拾える範囲は入れています。紹介文に無い神名・系譜・神格は推測で作らず、名前が確認できないものは「祭神名不明」「地主神と伝わる」等の形で未確認として記録しています。比売神・姫神・比咩神・媛神等は、そのエリアの女性神という意味合いが強いため原則として神社・土地ごとに別の神として扱い、系列（総本社・分社・勧請元等）と、誰とセットで祀られているかが同じで同じ神と判断できる場合だけ、根拠を明記してまとめています。稲荷神社の祭神は宇迦之御魂神系・大宜都比売神系・保食神系・大歳神系等に分かれるため、「稲荷神」「稲荷大神」とだけある場合は一律に宇迦之御魂神へ寄せず、紹介文・由緒・相殿のセット・系列で確認できた系統だけを記録し、確認できないものは系統未確認として残しています。オオナムチ系（大己貴命・大国主命・大物主神・大穴牟遅神等）も、古い土地神を後からオオナムチとして祀っている可能性や、年中行事・祭礼・神事・由緒・ご神徳の特色が本来のオオナムチから離れている柱は、神社名・地名と特色の根拠を付けて別の神として扱っています。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。秀真伝（ホツマツタエ）・旧事本紀（クジホンキ、先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。竹内文書は昭和初期に公開された文書群で、原文まるごとはネットで無料公開されていないため、ここでは公開資料で確認できた範囲だけを収録しています。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。追加収録分は、OpenStreetMap（© OpenStreetMap contributors、ODbL 1.0）、Overture Maps Places（CDLA Permissive 2.0・Apache 2.0・CC0等の混在）、国税庁法人番号公表サイト（国税庁）の全件ダウンロードデータを加工して作成した静的データです。国税庁データは公共データ利用規約（第1.0版）に基づき、出典を明記して加工・編集しています。各神社カードの所在地は、町名・大字等まで確認できた分を表示しています。既存データに住所が無い分は、都道府県神社庁公式一覧・個別ページ、国税庁法人番号公表サイトで重複と判定できた法人所在地、日本語Wikipediaの所在地、OpenStreetMapの住所タグ、Overture Maps Placesの住所を照合し、確実に一致した神社だけに補っています。確認できない分は都道府県・市区町村までの表示で、推測で住所は作っていません。地名検索は、都道府県・市区町村・町名・大字・番地まで引けます（住所が確認できている神社）。全角／半角の数字、漢数字の丁目・番地、ハイフン形式の住所、大字・字の有無、ケ／ヶ／が等の表記揺れも吸収します。郵便番号でも引けますが、同一レコードで確認できた分だけです（Overture Maps Places の同一レコードの郵便番号と、OpenStreetMap の同一オブジェクトの郵便番号タグ。推測で作った郵便番号は入れていません）。祭神の一部は、日本語版Wikipediaのダンプ（CC BY-SA）から事実項目だけを抽出し、出典リンクを付けています。各神社カードの「御由緒（要約）」「紹介（要約）」は、出典で確認できた由緒・歴史・沿革・概要等の記述を要約して折りたたみ表示したもので（Wikipediaは先頭部分の抽出、神社庁公式・各神社公式サイトは事実の短い要約）、出典に無い内容は推測で作っていません。付け先は座標・住所・市区町村・町名・祭神で確実に一致した神社だけに限っています。由緒が確認できない神社は欄自体を表示しません。御祭神は、島根・岐阜・愛媛に加え、石川・静岡・滋賀・鳥取・岡山・佐賀・長崎・香川・兵庫の各県神社庁公式一覧・個別ページと、Wikipedia都道府県別神社一覧でも補っています（各カードに祭神出典を表示）。追加収録分の祭神は、出典で確認できたものだけを表示し、確認できないものは「祭神：未確認」としています。系統は、祭神・神社名・由緒など確認できる範囲で付け、確認できない神社は「系統：不明」と表示しています。海外の神社も現存確認できる範囲で収録しています。神社の写真と神様の絵は、Wikimedia Commons等でパブリックドメイン・CC0・CC BY・CC BY-SA等のライセンスが明示されたものだけを使い、各画像の下に出典とライセンスを表記しています。権利確認が取れないものは載せていません。初詣参拝者数は年間参拝者数ではなく、正月三が日等の人出です。出どころは、警察庁「新年の人出と年末年始の登山者に対する警察措置について」（2009年1月発表、主催者調べ。全国集計はこの年が最後で以後は発表されていません）の転載、各神社・自治体・神社本庁・県公式観光サイトの公表値、報道機関による発表報道（見込みは「見込み」と明記）、まっぷるウェブ2027年版の例年の人出（出典を明記）で、集計年と期間を各カードに明記しています。「公表データ」欄には、年間参拝者数・観光入込客数（自治体統計。参拝者数とは集計条件が異なる場合はその旨を明記）、境内・神域面積、創建、例祭、文化財・世界遺産指定、旧社格など、出典で確認できた事実を集計条件と出典付きで載せています。社格・例祭・創建・本殿様式・神体・別名は日本語Wikipedia各記事のinfobox事実項目（CC BY-SA）から短い事実だけを抽出したもので、創建には伝承を含む場合があります。いずれも他者の文章を転載せず、数字・年・期間などの事実のみを記載しています。公表値が確認できない神社は欄自体を表示せず、推測の数字は入れていません。</p><p>参拝コレクションの「行った」チェックは、このブラウザのlocalStorageにだけ保存されます。アカウント登録は不要で、サーバーへ送信されません。ブラウザのサイトデータを消すと、コレクションも消えます。CSV・JSON・KMLで書き出して保存でき、書き出したファイルを読み込むと今のコレクションに合体して復元できます（既存のチェックは消えません）。CSVとKMLはGoogleマイマップへの取り込みにも使えます。</p></section>
+<p>祭神は各神社の公式サイト・自治体等の紹介文・由緒の表記を優先し、延喜式神名帳・風土記等の史料、境内社・摂末社の祭神、合祀神、御霊・祖神、地方の氏神・産土神・地主神、歴史上の人物や地域功労者が神として祀られている例も収録しています。書籍や古典に名前が無い神でも、神社の紹介文から拾える範囲は入れています。紹介文に無い神名・系譜・神格は推測で作らず、名前が確認できないものは「祭神名不明」「地主神と伝わる」等の形で未確認として記録しています。比売神・姫神・比咩神・媛神等は、そのエリアの女性神という意味合いが強いため原則として神社・土地ごとに別の神として扱い、系列（総本社・分社・勧請元等）と、誰とセットで祀られているかが同じで同じ神と判断できる場合だけ、根拠を明記してまとめています。稲荷神社の祭神は宇迦之御魂神系・大宜都比売神系・保食神系・大歳神系等に分かれるため、「稲荷神」「稲荷大神」とだけある場合は一律に宇迦之御魂神へ寄せず、紹介文・由緒・相殿のセット・系列で確認できた系統だけを記録し、確認できないものは系統未確認として残しています。オオナムチ系（大己貴命・大国主命・大物主神・大穴牟遅神等）も、古い土地神を後からオオナムチとして祀っている可能性や、年中行事・祭礼・神事・由緒・ご神徳の特色が本来のオオナムチから離れている柱は、神社名・地名と特色の根拠を付けて別の神として扱っています。神様の系譜・事績は古事記・日本書紀などの原典と、家系図ページのデータを基にしています。秀真伝（ホツマツタエ）・旧事本紀（クジホンキ、先代旧事本紀）・竹内文書は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。竹内文書は昭和初期に公開された文書群で、原文まるごとはネットで無料公開されていないため、ここでは公開資料で確認できた範囲だけを収録しています。出典に記述が無い神様は、その旨を表示し、他出典の内容で埋めていません。神様の最期は原典で「死」と直接表現されないことが多いため、原典の言い回しに寄せて記載しています。追加収録分は、OpenStreetMap（© OpenStreetMap contributors、ODbL 1.0）、Overture Maps Places（CDLA Permissive 2.0・Apache 2.0・CC0等の混在）、国税庁法人番号公表サイト（国税庁）の全件ダウンロードデータを加工して作成した静的データです。国税庁データは公共データ利用規約（第1.0版）に基づき、出典を明記して加工・編集しています。各神社カードの所在地は、町名・大字等まで確認できた分を表示しています。既存データに住所が無い分は、都道府県神社庁公式一覧・個別ページ、国税庁法人番号公表サイトで重複と判定できた法人所在地、日本語Wikipediaの所在地、OpenStreetMapの住所タグ、Overture Maps Placesの住所を照合し、確実に一致した神社だけに補っています。確認できない分は都道府県・市区町村までの表示で、推測で住所は作っていません。地名検索は、都道府県・市区町村・町名・大字・番地まで引けます（住所が確認できている神社）。全角／半角の数字、漢数字の丁目・番地、ハイフン形式の住所、大字・字の有無、ケ／ヶ／が等の表記揺れも吸収します。郵便番号でも引けますが、同一レコードで確認できた分だけです（Overture Maps Places の同一レコードの郵便番号と、OpenStreetMap の同一オブジェクトの郵便番号タグ。推測で作った郵便番号は入れていません）。地図の陸地はNatural Earth 10m（パブリックドメイン）で、日本域を拡大した時はGSHHG（Global Self-consistent, Hierarchical, High-resolution Geography Database、LGPL）の全解像度海岸線を重ねています。公式収録の一部は、カード自体に座標が無いため、日本語Wikipedia各記事の位置（CC BY-SA）またはOpenStreetMap（ODbL）で確認できた座標を地図表示用にだけ補っています。立山雄山神社の点は中宮祈願殿の位置です。祭神の一部は、日本語版Wikipediaのダンプ（CC BY-SA）から事実項目だけを抽出し、出典リンクを付けています。各神社カードの「御由緒（要約）」「紹介（要約）」は、出典で確認できた由緒・歴史・沿革・概要等の記述を要約して折りたたみ表示したもので（Wikipediaは先頭部分の抽出、神社庁公式・各神社公式サイトは事実の短い要約）、出典に無い内容は推測で作っていません。付け先は座標・住所・市区町村・町名・祭神で確実に一致した神社だけに限っています。由緒が確認できない神社は欄自体を表示しません。御祭神は、島根・岐阜・愛媛に加え、石川・静岡・滋賀・鳥取・岡山・佐賀・長崎・香川・兵庫の各県神社庁公式一覧・個別ページと、Wikipedia都道府県別神社一覧でも補っています（各カードに祭神出典を表示）。追加収録分の祭神は、出典で確認できたものだけを表示し、確認できないものは「祭神：未確認」としています。系統は、祭神・神社名・由緒など確認できる範囲で付け、確認できない神社は「系統：不明」と表示しています。海外の神社も現存確認できる範囲で収録しています。神社の写真と神様の絵は、Wikimedia Commons等でパブリックドメイン・CC0・CC BY・CC BY-SA等のライセンスが明示されたものだけを使い、各画像の下に出典とライセンスを表記しています。権利確認が取れないものは載せていません。初詣参拝者数は年間参拝者数ではなく、正月三が日等の人出です。出どころは、警察庁「新年の人出と年末年始の登山者に対する警察措置について」（2009年1月発表、主催者調べ。全国集計はこの年が最後で以後は発表されていません）の転載、各神社・自治体・神社本庁・県公式観光サイトの公表値、報道機関による発表報道（見込みは「見込み」と明記）、まっぷるウェブ2027年版の例年の人出（出典を明記）で、集計年と期間を各カードに明記しています。「公表データ」欄には、年間参拝者数・観光入込客数（自治体統計。参拝者数とは集計条件が異なる場合はその旨を明記）、境内・神域面積、創建、例祭、文化財・世界遺産指定、旧社格など、出典で確認できた事実を集計条件と出典付きで載せています。社格・例祭・創建・本殿様式・神体・別名は日本語Wikipedia各記事のinfobox事実項目（CC BY-SA）から短い事実だけを抽出したもので、創建には伝承を含む場合があります。いずれも他者の文章を転載せず、数字・年・期間などの事実のみを記載しています。公表値が確認できない神社は欄自体を表示せず、推測の数字は入れていません。</p><p>参拝コレクションの「行った」チェックは、このブラウザのlocalStorageにだけ保存されます。アカウント登録は不要で、サーバーへ送信されません。ブラウザのサイトデータを消すと、コレクションも消えます。CSV・JSON・KMLで書き出して保存でき、書き出したファイルを読み込むと今のコレクションに合体して復元できます（既存のチェックは消えません）。CSVとKMLはGoogleマイマップへの取り込みにも使えます。</p></section>
 </main>
 <footer><div class="wrap">
 <p class="note">本サイトは非公式の個人ツールです。祭神・系譜などの情報は神社公式サイトや公開資料に基づく概略です。諸説があり、学術的な正確さを保証するものではありません。</p>
@@ -564,6 +564,11 @@ updateVisitedUI();
    if(!chosen.length){const off=cands.filter(sh=>!sh.extra);if(off.length===1)chosen=off;}
   }
   if(!chosen.length)return;
+  /* 座標が無いカード（公式収録の波上宮等）は、付け先が1社に絞れた関係の
+     座標を地図表示用にだけ借りる。lat/lon自体は書き換えない
+     （由緒・住所等の付け先キーと参拝チェックのキーが座標を含むため）。 */
+  if(coord&&coord.length===2&&chosen.length===1&&typeof chosen[0].lat!=="number"&&!chosen[0]._mapCoord)
+   chosen[0]._mapCoord=coord;
   (g[5]||[]).forEach(r=>{
   const display=r[0],key=r[1]||r[0];
   chosen.forEach(sh=>{
@@ -907,29 +912,96 @@ if(sh.srcType==="jinjacho")return '<div class="src">出典：<a href="'+esc(sh.s
 if(sh.srcType==="osm")return '<div class="src">出典：<a href="'+esc(sh.source)+'" target="_blank" rel="noopener">OpenStreetMap</a>（ODbL）'+unknown+'</div>'+ks;
 return '<div class="src">出典：Overture Maps Places（CDLA Permissive 2.0等）'+unknown+'</div>'+ks;}
 return '<div class="src">出典：<a href="'+esc(sh.source)+'" target="_blank" rel="noopener">公式サイト等</a></div>'+ks;}
-let map=null,mapLayer=null;
+/* 公式収録で座標が無く、関係データでも補えなかった国内15社の地図用座標。
+   日本語Wikipedia各記事の位置（西宮神社のみOpenStreetMap）で確認した値。
+   立山雄山神社は中宮祈願殿の位置。
+   lat/lonは書き換えず、地図表示用にだけ使う。 */
+(function(){
+ const table={
+ "武蔵一宮氷川神社|埼玉県|さいたま市大宮区":[35.91675,139.6297333],
+ "寒川神社|神奈川県|高座郡寒川町":[35.37963889,139.38333333],
+ "立山雄山神社|富山県|中新川郡立山町":[36.5831083,137.3925194],
+ "気多神社|富山県|高岡市":[36.80022222,137.04430556],
+ "伊勢神宮外宮（豊受大神宮）|三重県|伊勢市":[34.4872361,136.702925],
+ "賀茂別雷神社（上賀茂神社）|京都府|京都市":[35.06027778,135.75277778],
+ "北野天満宮|京都府|京都市":[35.02919444,135.735],
+ "八坂神社|京都府|京都市":[35.00361111,135.77861111],
+ "平安神宮|京都府|京都市":[35.01666667,135.78222222],
+ "貴船神社|京都府|京都市":[35.12172222,135.76283333],
+ "西宮神社|兵庫県|西宮市":[34.7351598,135.3346772],
+ "生田神社|兵庫県|神戸市":[34.69480556,135.19069444],
+ "赤間神宮|山口県|下関市":[33.95972222,130.94847222],
+ "熊野本宮大社|和歌山県|田辺市":[33.8404,135.7736],
+ "熊野那智大社|和歌山県|那智勝浦町":[33.668568,135.890493]};
+ ALL_SHRINES.forEach(sh=>{
+  if(typeof sh.lat==="number"||sh._mapCoord)return;
+  const c=table[sh.shrine+"|"+(sh.pref||"")+"|"+(sh.city||"")];
+  if(c)sh._mapCoord=c;});
+})();
+let map=null,mapLayer=null,landLayer=null,mapFit=false,mapWasFit=false,japanLandLoaded=false;
+function mapCoord(sh){
+ if(typeof sh.lat==="number"&&typeof sh.lon==="number")return [sh.lat,sh.lon];
+ if(sh._mapCoord)return sh._mapCoord;
+ return null;}
+function loadJapanLand(){
+ /* 日本域だけ全解像度海岸線（GSHHG full resolution、LGPL）を重ねる。
+    Natural Earth 10mは沖縄本島が142点しかなく、拡大すると荒く見えるため。
+    初期表示を重くしないよう、拡大した時だけ読み込む。 */
+ if(japanLandLoaded||!map)return;japanLandLoaded=true;
+ fetch("land-japan-hires.geojson").then(r=>r.json()).then(g=>{
+  L.geoJSON(g,{pane:"landPane",interactive:false,
+   style:{color:"#b9b4a6",weight:0.6,fillColor:"#e9e5da",fillOpacity:1}}).addTo(map);
+  /* 粗い方の陸地が海側にはみ出して直線に見えるため、拡大中は外す */
+  if(landLayer&&map.getZoom()>=7)map.removeLayer(landLayer);
+  drawMap(lastList,false);}).catch(()=>{japanLandLoaded=false;});}
 function initMap(){
 if(map||typeof L==="undefined")return;
 map=L.map("map",{worldCopyJump:true,minZoom:2,maxZoom:12,renderer:L.canvas()}).setView([36.5,138.5],5);
+/* 陸地は点より下のペインに置く。後から読み込んだ陸地が点を覆わないため。 */
+map.createPane("landPane");map.getPane("landPane").style.zIndex=350;
 mapLayer=L.layerGroup().addTo(map);
+map.on("zoomend",()=>{
+ if(map.getZoom()>=7){loadJapanLand();if(landLayer&&japanLandLoaded)map.removeLayer(landLayer);}
+ else if(landLayer&&!map.hasLayer(landLayer))landLayer.addTo(map);});
 try{fetch("land-hires.geojson") /* Natural Earth 10m land (public domain) */.then(r=>r.json()).then(g=>{
-L.geoJSON(g,{style:{color:"#b9b4a6",weight:0.6,fillColor:"#e9e5da",fillOpacity:0.9}}).addTo(map);
+landLayer=L.geoJSON(g,{pane:"landPane",interactive:false,style:{color:"#b9b4a6",weight:0.6,fillColor:"#e9e5da",fillOpacity:0.9}});
+if(!(japanLandLoaded&&map.getZoom()>=7))landLayer.addTo(map);
+if(map.getZoom()>=7)loadJapanLand();
 drawMap(lastList);}).catch(()=>drawMap(lastList));}catch(e){drawMap(lastList);}}
-function drawMap(list){
-if(!map||!mapLayer)return;mapLayer.clearLayers();
-const pts=list.filter(s=>typeof s.lat==="number"&&typeof s.lon==="number");
+function drawMap(list,fit){
+if(!map||!mapLayer)return;
+/* 初期表示直後はレイアウト確定前でCanvasが古い投影のまま残ることがあるため、
+   描く前に地図サイズを確定させる（点も陸地も新しい投影で描き直される）。 */
+try{map.invalidateSize({animate:false});}catch(e){}
+mapLayer.clearLayers();
+const pts=list.filter(s=>mapCoord(s));
 const visitedPts=pts.filter(isVisited), otherPts=pts.filter(sh=>!isVisited(sh));
 const step=otherPts.length>4000?Math.ceil(otherPts.length/4000):1;
 const visitedStep=visitedPts.length>8000?Math.ceil(visitedPts.length/8000):1;
 function drawPoint(sh,visited){
-const m=L.circleMarker([sh.lat,sh.lon],visited
+const m=L.circleMarker(mapCoord(sh),visited
  ?{radius:pts.length>500?4.5:6,color:"#1c1b18",weight:2,fillColor:"#d99a2b",fillOpacity:0.95}
  :{radius:pts.length>500?2.2:4,color:"#a03c31",weight:1,fillColor:"#a03c31",fillOpacity:0.55});
 m.bindPopup("<b>"+esc(sh.shrine)+"</b>"+(sh.kana?"（"+esc(hira(sh.kana))+"）":"")+"<br>"+esc(locationText(sh))+"<br>系統："+esc((sh.system||[]).join("・")||"不明")+(visited?"<br><b>参拝済み</b>":""));
 m.on("click",()=>{document.getElementById("q").value=sh.shrine;showLimit=60;renderShrines(false);});
 m.addTo(mapLayer);}
 for(let i=0;i<otherPts.length;i+=step)drawPoint(otherPts[i],false);
-for(let i=0;i<visitedPts.length;i+=visitedStep)drawPoint(visitedPts[i],true);}
+for(let i=0;i<visitedPts.length;i+=visitedStep)drawPoint(visitedPts[i],true);
+/* 絞り込み中は、表示中の神社が地図に入るよう寄せる。
+   1社だけの時はその神社を中心に拡大する（点が見えない状態を作らない）。 */
+const doFit=fit===undefined?mapFit:fit;
+if(doFit&&pts.length){
+ const coords=pts.map(mapCoord);
+ const lats=coords.map(c=>c[0]),lons=coords.map(c=>c[1]);
+ const spanLat=Math.max(...lats)-Math.min(...lats),spanLon=Math.max(...lons)-Math.min(...lons);
+ if(coords.length===1)map.setView(coords[0],Math.max(map.getZoom(),10),{animate:false});
+ /* 海外の言及等で範囲が世界規模になる場合は、先頭（検索では一番有名な社）へ寄せる */
+ else if(spanLon>50||spanLat>40)map.setView(coords[0],9,{animate:false});
+ else map.fitBounds(L.latLngBounds(coords),{padding:[30,30],maxZoom:11,animate:false});
+ mapWasFit=true;
+ if(map.getZoom()>=7)loadJapanLand();
+}else if(fit===undefined&&!doFit&&mapWasFit){
+ map.setView([36.5,138.5],5,{animate:false});mapWasFit=false;}}
 /* 初詣参拝者数（shrine-hatsumode.js）を神社カードへ結ぶ。
    神社名・都道府県・市区町村が一致したカードだけに付ける。 */
 (function(){
@@ -1155,6 +1227,7 @@ const list=(!q&&!pref&&!sys&&!visitedOnly)?GOJUON_SHRINES
     :(pref||sys)&&!visitedOnly?sortByFame(filtered,null)
     :filtered;})();
 lastList=list;
+mapFit=!!(q||pref||sys||visitedOnly);
 document.getElementById("info").textContent="収録 "+ALL_SHRINES.length.toLocaleString()+" 社／神様 "+KAMI_NAMES.size.toLocaleString()+" 柱・人　表示中 "+list.length.toLocaleString()+" 社";
 /* 御神名の候補（部分一致・表記揺れ） */
 const kbox=document.getElementById("kamiResults");
@@ -1185,7 +1258,7 @@ document.querySelectorAll("[data-visited-key]").forEach(input=>{input.onchange=(
  const card=input.closest(".card");if(card)card.classList.toggle("visited",input.checked);
  const label=input.closest(".visited-toggle")?.querySelector("span");
  if(label)label.textContent=input.checked?"参拝済み":"行った";
- try{drawMap(lastList);}catch(e){}};});
+ try{drawMap(lastList,false);}catch(e){}};});
 try{initMap();drawMap(list);}catch(e){}}
 function cleanKamiDisplay(name){let s=String(name||"").trim().replace(/\b(?:null|undefined|NaN)\b/gi,"").replace(/\?/g,"？"); s=s.replace(/同一神か？）？/g,"同一神か未確認）"); s=s.replace(/か？）/g,"か未確認）"); s=s.replace(/？）/g,"か未確認）"); s=s.replace(/？+$/,"（未確認）"); return s;}
 function cleanDisplayText(s){
