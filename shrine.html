@@ -750,7 +750,36 @@ const prefSel=document.getElementById("pref"), sysSel=document.getElementById("s
 (()=>{const regions=new Set(ALL_SHRINES.map(s=>s.pref).filter(Boolean));
  const overseas=[...regions].filter(p=>!PREF_ORDER.includes(p)).sort((a,b)=>(a==="海外（その他）")-(b==="海外（その他）")||a.localeCompare(b,"ja"));
  PREF_ORDER.filter(p=>regions.has(p)).concat(overseas).forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;prefSel.appendChild(o);});})();
-[...new Set(ALL_SHRINES.flatMap(s=>s.system||[]))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;sysSel.appendChild(o);});
+/* 系統プルダウンは系統名の読みの五十音順（小さいかなは大きいかな扱い）。
+   読みが未登録の系統は後ろにまとめ、名前の文字コード順にする。「不明」も末尾。 */
+(()=>{const READING={
+"愛宕系":"あたご","熱田系":"あつた","秋葉系":"あきは","青島系":"あおしま","浅間系":"あさま","赤城系":"あかぎ",
+"伊勢系":"いせ","出雲系":"いずも","厳島系":"いつくしま","稲荷系":"いなり","石清水・八幡系":"いわしみずはちまん","石鎚系":"いしづち","磯前系":"いそさき",
+"宇佐・八幡系":"うさはちまん","恵比寿系":"えびす",
+"大山系":"おおやま","大黒・大国主系":"だいこくおおくにぬし","御嶽系":"おんたけ",
+"春日系":"かすが","賀茂系":"かも","鹿島・香取系":"かしまかとり","香取系":"かとり","香椎系":"かしい","金刀比羅系":"ことひら","霧島系":"きりしま",
+"熊野系":"くまの",
+"気比系":"けひ",
+"護国系":"ごこく","御霊系":"ごりよう","祇園・八坂系":"ぎおんやさか",
+"住吉系":"すみよし","諏訪系":"すわ","水天宮系":"すいてんぐう",
+"総社系":"そうじや","祖霊・招魂系":"それいしようこん",
+"多賀系":"たが","高尾山系":"たかおさん",
+"椿系":"つばき",
+"天神系":"てんじん","天満宮系":"てんまんぐう","天神地祇系":"てんじんちぎ","東照宮系":"とうしようぐう","戸隠系":"とがくし",
+"乃木系":"のぎ",
+"筥崎・八幡系":"はこざきはちまん","八幡系":"はちまん","榛名系":"はるな","白山系":"はくさん",
+"日枝系":"ひえ","氷川系":"ひかわ","平野系":"ひらの","英彦山系":"ひこさん",
+"二荒山系":"ふたらさん","富士・浅間系":"ふじあさま",
+"弁天系":"べんてん",
+"松尾系":"まつお","宮地嶽系":"みやじだけ","三峯系":"みつみね","三島系":"みしま","妙義系":"みようぎ","妙見系":"みようけん","宗像系":"むなかた","明治神宮系":"めいじじんぐう",
+"靖国系":"やすくに",
+"鵜戸系":"うど","神明系":"しんめい"};
+const key=p=>READING[p]||"";
+[...new Set(ALL_SHRINES.flatMap(s=>s.system||[]))].sort((a,b)=>{
+ const ka=key(a),kb=key(b);
+ if(!ka||!kb){if(ka!==kb)return ka?-1:1;return a<b?-1:a>b?1:0;}
+ return ka<kb?-1:ka>kb?1:(a<b?-1:a>b?1:0);
+}).forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;sysSel.appendChild(o);});})();
 function shrinesOf(kami){
 const canon=canonKami(kami);
 return ALL_SHRINES.filter(s=>(s.kamiCanon||[]).some(k=>k===kami||canonKami(k)===canon));}
