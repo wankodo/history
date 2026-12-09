@@ -709,7 +709,12 @@ const parts=[sh.shrine,sh.kana,sh.pref,sh.city,sh.rawPref,sh.rawCity,sh.address,
 (sh.kamiCanon||[]).forEach(k=>{const p=PROFILES[k];if(p){if(p.kana)parts.push(p.kana);(p.aliases||[]).forEach(a=>parts.push(a));}});
 sh._hay=parts.filter(Boolean).map(x=>{const n=norm(x);return n+" "+n.replace(/之|乃|の/g,"");}).join(" ")
  +" "+(sh.kamiCanon||[]).flatMap(k=>normKeys(k)).join(" ");
-sh._nameKeys=normKeys(sh.shrine);});
+sh._nameKeys=normKeys(sh.shrine);
+sh._nameNorms=[sh.shrine,sh.kana,sh.furigana].filter(Boolean).map(x=>norm(x)).filter(Boolean);
+sh._kamiNorms=[...(sh.kami||[]),...(sh.kamiCanon||[])].map(x=>norm(x)).filter(Boolean);
+sh._prefNorm=norm(sh.pref||"");
+sh._locNorms=[sh.city,sh.address].filter(Boolean).map(x=>norm(x)).filter(Boolean);
+sh._systemNorms=(sh.system||[]).map(x=>norm(x)).filter(Boolean);});
 const KAMI_INDEX=[...KAMI_NAMES].map(k=>{const p=PROFILES[k]||{};
  const primary=[k,p.name,p.kana,...(p.aliases||[])].filter(Boolean);
  const context=[p.title,p.category,...(p.coEnshrined||[]),...(p.shrines||[])].filter(Boolean);
@@ -977,6 +982,47 @@ function fameScore(sh){
  if(sh.note)score+=Math.min(sh.note.length,300)/15;
  if(sh.system&&sh.system.length)score+=10;
  return sh._fameScore=score;}
+/* 検索結果の並び：関連度の点数に有名さの点数を足して並べる。
+   関連度は神社名の完全一致＞接尾辞なしの一致＞前方一致＞部分一致＞
+   表記揺れでの名前一致＞祭神一致＞所在地一致＞系統一致＞由緒・注記等での一致。
+   関連度の差が小さい場合は有名な社が上に来る（「伏見稲荷」で伏見稲荷大社、
+   「稲荷」でも伏見稲荷大社が先頭）。一方、由緒等に名前が出るだけの有名社が
+   神社名・祭神・所在地の一致する社を追い越すことはほぼない。
+   「京都」が「東京都」に、「八坂」が系統名「祇園・八坂系」に部分一致して
+   しまうような誤判定は避ける（都道府県は前方一致、系統は検索語そのものの
+   一致だけを見る）。 */
+function shrineRelevance(sh,prepared){
+ let total=0;
+ const clean=n=>n.replace(/東京都/g,"");
+ for(const t of prepared){
+  const q=t.norm;let best=0;
+  if(q){
+   if(sh._nameNorms.includes(q))best=4000;
+   else if(sh._nameKeys.includes(q))best=3900;
+   else if(sh._nameNorms.some(n=>n.startsWith(q)))best=3600;
+   else if(sh._nameNorms.some(n=>n.includes(q)))best=3300;
+   else{
+    const keys=t.keys.filter(k=>k&&k!==q);
+    if(keys.some(k=>sh._nameNorms.includes(k)||sh._nameKeys.includes(k)))best=3200;
+    else if(keys.some(k=>k.length>=2&&sh._nameNorms.some(n=>n.startsWith(k))))best=3000;
+    else if(keys.some(k=>k.length>=2&&sh._nameNorms.some(n=>n.includes(k))))best=2800;
+    else if(sh._kamiNorms.some(n=>n===q||clean(n).includes(q))||keys.some(k=>sh._kamiNorms.some(n=>n===k||clean(n).includes(k))))best=2200;
+    else if((sh._prefNorm&&(sh._prefNorm===q||sh._prefNorm.startsWith(q)))
+     ||sh._locNorms.some(n=>clean(n).includes(q))
+     ||keys.some(k=>k.length>=2&&sh._locNorms.some(n=>clean(n).includes(k))))best=1800;
+    else if(sh._systemNorms.some(n=>n.includes(q)))best=600;
+   }
+  }
+  total+=best;
+ }
+ return total;}
+function sortByFame(list,prepared){
+ return list.map((sh,i)=>({sh,i,
+   score:(prepared?shrineRelevance(sh,prepared):0)+fameScore(sh)}))
+  .sort((a,b)=>b.score-a.score
+   ||((urbanDist(a.sh)-urbanDist(b.sh))||0)
+   ||(a.sh.shrine<b.sh.shrine?-1:a.sh.shrine>b.sh.shrine?1:a.i-b.i))
+  .map(x=>x.sh);}
 const GOJUON_SHRINES=ALL_SHRINES.map((sh,i)=>({sh,i,key:gojuonKey(sh)})).sort((a,b)=>{
  if(!a.key||!b.key){if(a.key!==b.key)return a.key?-1:1;}
  else if(a.key!==b.key)return a.key<b.key?-1:1;
@@ -996,8 +1042,13 @@ if(resetLimit)showLimit=60;
 const q=document.getElementById("q").value.trim(), pref=prefSel.value, sys=sysSel.value;
 syncSearchUrl(q);
 const prepared=prepareQuery(q);
+/* 検索時は関連度＋有名さの合計順、都道府県・系統だけの絞り込みでも有名順。
+   参拝コレクションだけの表示は従来の並びのままにする。 */
 const list=(!q&&!pref&&!sys&&!visitedOnly)?GOJUON_SHRINES
- :ALL_SHRINES.filter(s=>(!pref||s.pref===pref)&&(!sys||(s.system||[]).includes(sys))&&(!visitedOnly||isVisited(s))&&(!q||matchPrepared(s._hay,prepared)));
+ :(()=>{const filtered=ALL_SHRINES.filter(s=>(!pref||s.pref===pref)&&(!sys||(s.system||[]).includes(sys))&&(!visitedOnly||isVisited(s))&&(!q||matchPrepared(s._hay,prepared)));
+   return q?sortByFame(filtered,prepared)
+    :(pref||sys)&&!visitedOnly?sortByFame(filtered,null)
+    :filtered;})();
 lastList=list;
 document.getElementById("info").textContent="収録 "+ALL_SHRINES.length.toLocaleString()+" 社／神様 "+KAMI_NAMES.size.toLocaleString()+" 柱・人　表示中 "+list.length.toLocaleString()+" 社";
 /* 御神名の候補（部分一致・表記揺れ） */
